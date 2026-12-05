@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#512631">
+    <title>Weavora — Textile Management System</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ================= LOGIN PAGE ================= -->
+        <div id="loginPage">
+            <main class="shell">
+                <section class="visual" aria-label="Weavora introduction">
+                    <div class="ornament"></div>
+                    <div class="brand">
+                        <div class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none">
+                                <path d="M5 25V7l11 13L27 7v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 25V16l6 7 6-7v9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="brand-name">WEAVORA</div>
+                            <div class="brand-sub">A PRODUCT OF SIMPLICITY</div>
+                        </div>
+                    </div>
+
+                    <div class="visual-copy">
+                        <div class="eyebrow">A smarter way to manage</div>
+                        <h1>Every thread.<br><em>In its place.</em></h1>
+                        <p>Bring your saree business together — from inventory and orders to jobwork and sales — in one beautifully organised workspace.</p>
+                        <div class="feature-line"><span class="rule"></span>Clarity in every detail. Control in every step.</div>
+                    </div>
+
+                    <div class="visual-footer">
+                        <span>Designed for the business of textiles</span>
+                        <span>Textile Business Management</span>
+                    </div>
+                </section>
+
+                <section class="form-side">
+                    <div class="login-wrap">
+                        <div class="form-top-brand" aria-label="Weavora logo">
+                            <span class="form-top-mark">W</span>
+                            <span>WEAVORA</span>
+                        </div>
+
+                        <div class="welcome">
+                            <div class="kicker">Welcome back</div>
+                            <h2>Sign in to Weavora</h2>
+                            <p>Enter your account details to access your workspace.</p>
+                        </div>
+
+                        <form id="loginForm" novalidate>
+                            <div class="field">
+                                <label for="username">Email or username</label>
+                                <div class="input-wrap">
+                                    <input id="username" name="username" type="text" placeholder="Enter your email or username" autocomplete="username" required>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="password">Password</label>
+                                <div class="input-wrap">
+                                    <input class="password-input" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                                    <button class="toggle-password" type="button" id="togglePassword" aria-label="Show password">Show</button>
+                                </div>
+                            </div>
+
+                            <div class="form-meta">
+                                <label class="remember">
+                                    <input type="checkbox" id="remember" name="remember"> Remember me
+                                </label>
+                                <a href="#" id="forgotLink">Forgot password?</a>
+                            </div>
+
+                            <button class="submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+                            <div class="notice" id="notice" role="status"></div>
+                        </form>
+
+                        <div class="bottom-note">Secure access to your business workspace</div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ================= DASHBOARD & WORKSPACE ================= -->
+        <div id="dashboardPage" class="hidden">
+            <!-- Unified Executive Topbar -->
+            <header class="app-topbar">
+                <div class="app-topbar-inner">
+                    <div class="topbar-brand">
+                        <div class="topbar-mark" aria-hidden="true">W</div>
+                        <div class="topbar-brand-text">
+                            <span class="topbar-title">WEAVORA</span>
+                            <span class="topbar-subtitle">A Product of Simplicity</span>
+                        </div>
+                    </div>
+
+                    <nav class="topbar-nav" role="tablist" aria-label="Primary workspace navigation">
+                        <button type="button" class="tab-btn active" id="navTabDashboard" data-tab="dashboard" role="tab" aria-selected="true">
+                            Dashboard
+                        </button>
+                        <button type="button" class="tab-btn" id="navTabStock" data-tab="stock" role="tab" aria-selected="false">
+                            Stock In
+                        </button>
+                    </nav>
+
+                    <div class="topbar-actions">
+                        <button type="button" class="stock-in-btn" id="quickStockInBtn" data-tab="stock" aria-label="Quick Stock In">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span>Stock In</span>
+                        </button>
+
+                        <div class="user-pill" title="Signed in user">
+                            <span class="user-dot"></span>
+                            <span id="userDisplayName">Admin</span>
+                        </div>
+
+                        <button type="button" class="icon-help-btn" id="helpBtn" title="Keyboard Shortcuts [0]" aria-label="Keyboard Help">
+                            ?
+                        </button>
+
+                        <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="workspace-main">
+                <!-- TAB 1: DASHBOARD -->
+                <section id="dashboardContent">
+                    <div class="workspace-subbar">
+                        <div>
+                            <h2 class="workspace-heading">Business Overview</h2>
+                            <p class="workspace-subheading">Monitor inventory, jobwork, and orders at a glance</p>
+                        </div>
+                        <div class="workspace-date-pill" id="dashDateLabel"></div>
+                    </div>
+
+                    <div class="dash-grid">
+                        <!-- Left Summary Column (Owner View) -->
+                        <div class="dash-col">
+                            <button type="button" class="summary-card" data-module="owner-jobwork" data-label="Sarees in JobWork">
+                                <span class="card-label">Total Saree in JobWork</span>
+                                <span class="metric" id="leftCard1">0</span>
+                            </button>
+                            <button type="button" class="summary-card" data-module="orderregister" data-label="Pending Orders">
+                                <span class="card-label">Total Pending Order</span>
+                                <span class="metric" id="leftCard2">0</span>
+                            </button>
+                            <button type="button" class="summary-card summary-card--cta" data-module="barcode" data-label="Manual Barcode">
+                                <span class="card-icon">!</span>
+                                <span class="card-label">Manual Barcode</span>
+                            </button>
+                        </div>
+
+                        <!-- Center Tally Navigation Menu -->
+                        <div class="tally-panel">
+                            <div class="tally-header">
+                                <span>Tally Control Menu</span>
+                                <span class="tally-sub">Keyboard Ready</span>
+                            </div>
+                            <div class="tally-list" id="tallyList">
+                                <button type="button" class="tally-item tally-primary" data-tally-key="s" data-module="stock" data-label="Stock In">
+                                    <span class="tally-label">Stock In</span>
+                                    <span class="quick-tag">Quick Add</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="1" data-module="cretleger" data-label="Create Ledger">
+                                    <span class="tally-key">1</span><span class="tally-label">Create Ledger</span>
+                                    <span class="tally-shortcut">[1]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="2" data-module="alterledger" data-label="Alter Ledger">
+                                    <span class="tally-key">2</span><span class="tally-label">Alter Ledger</span>
+                                    <span class="tally-shortcut">[2]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="3" data-module="jobwork" data-label="Job Work">
+                                    <span class="tally-key">3</span><span class="tally-label">Job Work</span>
+                                    <span class="tally-shortcut">[3]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="4" data-module="jobregister" data-label="Job Work Register">
+                                    <span class="tally-key">4</span><span class="tally-label">Job Work Register</span>
+                                    <span class="tally-shortcut">[4]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="5" data-module="naming" data-label="Naming & Barcoding">
+                                    <span class="tally-key">5</span><span class="tally-label">Naming &amp; Barcoding</span>
+                                    <span class="tally-shortcut">[5]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="6" data-module="orderform" data-label="Order Form">
+                                    <span class="tally-key">6</span><span class="tally-label">Order Form</span>
+                                    <span class="tally-shortcut">[6]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="7" data-module="orderregister" data-label="Order Form Register">
+                                    <span class="tally-key">7</span><span class="tally-label">Order Form Register</span>
+                                    <span class="tally-shortcut">[7]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="8" data-module="challan" data-label="Challan & Packing Slip">
+                                    <span class="tally-key">8</span><span class="tally-label">Challan &amp; Packing Slip</span>
+                                    <span class="tally-shortcut">[8]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="9" data-module="challanreg" data-label="Challan Register">
+                                    <span class="tally-key">9</span><span class="tally-label">Challan Register</span>
+                                    <span class="tally-shortcut">[9]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="a" data-module="party" data-label="Party Register">
+                                    <span class="tally-key">A</span><span class="tally-label">Party Register</span>
+                                    <span class="tally-shortcut">[A]</span>
+                                </button>
+                                <button type="button" class="tally-item" data-tally-key="b" data-module="bills" data-label="Bills & Hisab">
+                                    <span class="tally-key">B</span><span class="tally-label">Bills &amp; Hisab</span>
+                                    <span class="tally-shortcut">[B]</span>
+                                </button>
+                                <button type="button" class="tally-item tally-item--help" data-tally-key="0" data-module="help" data-label="Keyboard Help">
+                                    <span class="tally-key">0</span><span class="tally-label">Keyboard Help</span>
+                                    <span class="tally-shortcut">[0]</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Summary Column (Owner View) -->
+                        <div class="dash-col">
+                            <button type="button" class="summary-card" data-module="owner-finished" data-label="Finished Stock">
+                                <span class="card-label">Total Finished Stock</span>
+                                <span class="metric" id="rightCard1">0</span>
+                            </button>
+                            <button type="button" class="summary-card" data-module="orderregister" data-label="Complete Orders">
+                                <span class="card-label">Total Complete Order</span>
+                                <span class="metric" id="rightCard2">0</span>
+                            </button>
+                            <button type="button" class="summary-card summary-card--cta" data-module="manualchallan" data-label="Manual Challan">
+                                <span class="card-icon">!</span>
+                                <span class="card-label">Manual Challan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dash-status">
+                        <span><kbd>1-9</kbd> <kbd>A-B</kbd> Quick Open</span>
+                        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+                        <span><kbd>Enter</kbd> Select</span>
+                        <span><kbd>0</kbd> Help</span>
+                        <span><kbd>Esc</kbd> Reset</span>
+                    </div>
+                </section>
+
+                <!-- DYNAMIC MODULE WORKSPACE (All Tally Modules Render Here Automatically) -->
+                <section id="workspaceView" class="hidden"></section>
+
+                <!-- TAB 2: STOCK IN -->
+                <section id="stockContent" class="hidden">
+                    <div class="workspace-container">
+                        <div class="stock-header-row">
+                            <div>
+                                <h2 class="workspace-heading">Stock Inward</h2>
+                                <p class="workspace-subheading">Record Kariger batches and direct purchases</p>
+                            </div>
+                            <div class="badge-row" id="summaryBadges"></div>
+                        </div>
+
+                        <!-- Mode Switcher -->
+                        <div class="mode-switcher" role="tablist" aria-label="Inward mode">
+                            <button type="button" class="mode-pill active" id="modeBatchBtn">Kariger Batch Inward</button>
+                            <button type="button" class="mode-pill" id="modeDirectBtn">Direct Purchase Inward</button>
+                        </div>
+
+                        <!-- Batch Form Card -->
+                        <div id="batchTab" class="card">
+                            <div class="card-title-row">
+                                <h3>Kariger Batch Inward</h3>
+                                <span class="card-subtitle">Add multiple karigers under one design batch</span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label for="batchDate">Batch Date</label>
+                                    <input type="date" id="batchDate">
+                                </div>
+                                <div class="form-col form-col--wide">
+                                    <label for="batchDesign">Design Name / Code</label>
+                                    <input type="text" id="batchDesign" placeholder="e.g. Floral-01">
+                                </div>
+                            </div>
+
+                            <div class="form-row form-row--align-end">
+                                <div class="form-col form-col--wide">
+                                    <label for="karigerName">Kariger Name</label>
+                                    <input type="text" id="karigerName" placeholder="Enter kariger name">
+                                </div>
+                                <div class="form-col">
+                                    <label for="batchStage">Stage</label>
+                                    <select id="batchStage">
+                                        <option value="Fresh / Kora">Fresh / Kora</option>
+                                        <option value="Cutting">Cutting</option>
+                                        <option value="Embroidery">Embroidery</option>
+                                        <option value="Finished">Finished</option>
+                                        <option value="Lott / Damage">Lott / Damage</option>
+                                    </select>
+                                </div>
+                                <div class="form-col form-col--small">
+                                    <label for="batchQty">Qty (Pcs)</label>
+                                    <input type="number" id="batchQty" placeholder="0" min="1">
+                                </div>
+                                <div class="form-col form-col--auto">
+                                    <button type="button" class="btn-outline" id="addBatchBtn">+ Add to Batch</button>
+                                </div>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Kariger</th>
+                                            <th>Stage</th>
+                                            <th>Qty (Pcs)</th>
+                                            <th class="col-action">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="batchBody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="batch-footer">
+                                <span class="batch-total-text">Batch Total: <strong id="batchTotalQty">0</strong> Pcs</span>
+                                <button type="button" class="btn-primary" id="saveBatchBtn">Save Complete Batch</button>
+                            </div>
+                        </div>
+
+                        <!-- Direct Purchase Card -->
+                        <div id="directTab" class="card hidden">
+                            <div class="card-title-row">
+                                <h3>Direct Purchase Inward</h3>
+                                <span class="card-subtitle">Record direct supplier or party inward stock</span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label for="dirDate">Purchase Date</label>
+                                    <input type="date" id="dirDate">
+                                </div>
+                                <div class="form-col form-col--wide">
+                                    <label for="dirParty">Party / Supplier Name</label>
+                                    <input type="text" id="dirParty" placeholder="e.g. Ankita Textiles">
+                                </div>
+                                <div class="form-col form-col--wide">
+                                    <label for="dirDesign">Design Name / Code</label>
+                                    <input type="text" id="dirDesign" placeholder="e.g. Silk-Royal">
+                                </div>
+                            </div>
+
+                            <div class="form-row form-row--align-end">
+                                <div class="form-col">
+                                    <label for="dirStage">Stage</label>
+                                    <select id="dirStage">
+                                        <option value="Fresh / Kora">Fresh / Kora</option>
+                                        <option value="Cutting">Cutting</option>
+                                        <option value="Embroidery">Embroidery</option>
+                                        <option value="Finished">Finished</option>
+                                        <option value="Lott / Damage">Lott / Damage</option>
+                                    </select>
+                                </div>
+                                <div class="form-col form-col--small">
+                                    <label for="dirQty">Qty (Pcs)</label>
+                                    <input type="number" id="dirQty" placeholder="0" min="1">
+                                </div>
+                                <div class="form-col form-col--auto">
+                                    <button type="button" class="btn-primary" id="saveDirectBtn">Save Direct Entry</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Stock Register -->
+                        <div class="card">
+                            <div class="register-toolbar">
+                                <div>
+                                    <h3>Recent Stock In Register</h3>
+                                    <span class="card-subtitle" id="regCount">0 entries</span>
+                                </div>
+                                <div class="register-filters">
+                                    <select id="stageFilter" aria-label="Filter by stage">
+                                        <option value="">All Stages</option>
+                                        <option value="Fresh / Kora">Fresh / Kora</option>
+                                        <option value="Cutting">Cutting</option>
+                                        <option value="Embroidery">Embroidery</option>
+                                        <option value="Finished">Finished</option>
+                                        <option value="Lott / Damage">Lott / Damage</option>
+                                    </select>
+                                    <input type="text" id="search" placeholder="Search design or name...">
+                                </div>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Source</th>
+                                            <th>Kariger / Party</th>
+                                            <th>Design</th>
+                                            <th>Stage</th>
+                                            <th>Qty</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="regBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ================= KEYBOARD HELP MODAL ================= -->
+        <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+            <div class="modal-dialog">
+                <div class="modal-header">
+                    <h3 id="helpModalTitle">Keyboard Shortcuts</h3>
+                    <span class="tally-sub-pill">Tally Navigation</span>
+                </div>
+                <ul class="help-list">
+                    <li><kbd>1</kbd> Create Ledger</li>
+                    <li><kbd>2</kbd> Alter Ledger</li>
+                    <li><kbd>3</kbd> Job Work</li>
+                    <li><kbd>4</kbd> Job Work Register</li>
+                    <li><kbd>5</kbd> Naming &amp; Barcoding</li>
+                    <li><kbd>6</kbd> Order Form</li>
+                    <li><kbd>7</kbd> Order Form Register</li>
+                    <li><kbd>8</kbd> Challan &amp; Packing Slip</li>
+                    <li><kbd>9</kbd> Challan Register</li>
+                    <li><kbd>A</kbd> Party Register</li>
+                    <li><kbd>B</kbd> Bills &amp; Hisab</li>
+                    <li><kbd>↑</kbd> <kbd>↓</kbd> Move &nbsp;·&nbsp; <kbd>Enter</kbd> Open</li>
+                    <li><kbd>0</kbd> This help screen &nbsp;·&nbsp; <kbd>Esc</kbd> Close / Reset</li>
+                </ul>
+                <button type="button" class="btn-primary btn-full" id="closeHelpBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
