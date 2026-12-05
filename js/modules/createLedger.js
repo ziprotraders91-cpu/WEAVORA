@@ -768,6 +768,7 @@ export const CreateLedgerModule = {
         }
 
         this._keydownHandler = (e) => {
+            if (Utils.isInputElement(e.target)) return;
             const modalOpen = addGroupModal && !addGroupModal.classList.contains('hidden');
 
             if (e.altKey && (e.key || '').toLowerCase() === 'c') {
