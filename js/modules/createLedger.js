@@ -4,7 +4,7 @@ import { Toast } from '../toast.js';
 
 /**
  * Create Ledger Module [1]
- * Self-contained Tally-style Ledger Creation with 100% Keyboard Navigation
+ * True Tally 2-Pane Split: Fixed Left Form + Independent Scrolling Right List
  */
 export const CreateLedgerModule = {
     selectedGroup: null,
@@ -22,20 +22,20 @@ export const CreateLedgerModule = {
                 <div class="stock-header-row">
                     <div>
                         <h2 class="workspace-heading">Ledger Creation</h2>
-                        <p class="workspace-subheading">Create Jobworker, Swarovski, Party, Agent, or Firm accounts — Keyboard First</p>
+                        <p class="workspace-subheading">Create Jobworker, Swarovski, Party, Agent, or Firm accounts</p>
                     </div>
-                    <button type="button" class="btn-secondary" id="ledgerBackToDashBtn">← Dashboard [Esc]</button>
+                    <button type="button" class="btn-secondary" id="ledgerBackToDashBtn">← Gateway [Esc]</button>
                 </div>
 
-                <div class="workspace-scroll-body">
-                    <div class="tally-ledger-layout">
-                        <!-- Left: Tally Form Card -->
-                        <div class="card tally-form-card">
-                            <div class="card-title-row">
-                                <h3>Account Details</h3>
-                                <span class="card-subtitle">Press <kbd>Enter</kbd> next field · <kbd>Alt+C</kbd> New Group</span>
-                            </div>
+                <div class="tally-ledger-layout">
+                    <!-- Left: Fixed Form Card -->
+                    <div class="card tally-form-card">
+                        <div class="card-title-row">
+                            <h3>Account Details</h3>
+                            <span class="card-subtitle"><kbd>Enter</kbd> next field · <kbd>Alt+C</kbd> New Group</span>
+                        </div>
 
+                        <div class="tally-form-body">
                             <form id="ledgerForm" autocomplete="off">
                                 <div class="tally-field-row">
                                     <label for="ledgerName" id="ledgerNameLabel">Ledger / Kariger Name</label>
@@ -86,29 +86,25 @@ export const CreateLedgerModule = {
                             </div>
                         </div>
 
-                        <!-- Right: Tally Side Panel (List of Groups / List of Agents) -->
-                        <aside class="tally-side-panel" aria-label="Tally Selection List">
-                            <div class="tally-side-header">
-                                <span id="sideListTitle">List of Groups</span>
-                                <button type="button" class="side-add-btn" id="openAddGroupBtn" title="Create New Group [Alt+C or +]">
-                                    + Group
-                                </button>
-                            </div>
-                            <div class="tally-side-list" id="sideListContainer"></div>
-                            <div class="tally-side-footer" id="sideListHint">
-                                ↑ ↓ Select · Enter Confirm · [+] New Group
-                            </div>
-                        </aside>
+                        <!-- Compact Group Counts Strip (Pinned to bottom of Left Card) -->
+                        <div class="tally-group-strip">
+                            <div class="badge-row" id="ledgerGroupSummaryBadges"></div>
+                        </div>
                     </div>
 
-                    <!-- Group-wise Count Bar -->
-                    <div class="card">
-                        <div class="card-title-row">
-                            <h3>Ledgers by Group</h3>
-                            <span class="card-subtitle">Jobworkers go to Job Work [3] · Parties go to Party Register [A] · Edit in Alter Ledger [2]</span>
+                    <!-- Right: Independent Scrolling Tally Side Panel -->
+                    <aside class="tally-side-panel" aria-label="Tally Selection List">
+                        <div class="tally-side-header">
+                            <span id="sideListTitle">List of Groups</span>
+                            <button type="button" class="side-add-btn" id="openAddGroupBtn" title="Create New Group [Alt+C or +]">
+                                + Group
+                            </button>
                         </div>
-                        <div class="badge-row" id="ledgerGroupSummaryBadges"></div>
-                    </div>
+                        <div class="tally-side-list" id="sideListContainer"></div>
+                        <div class="tally-side-footer" id="sideListHint">
+                            ↑ ↓ Select · Enter Confirm · [+] New Group
+                        </div>
+                    </aside>
                 </div>
             </div>
 
@@ -780,7 +776,6 @@ export const CreateLedgerModule = {
         }
 
         if (openAddGroupBtn) {
-            // Prevent blur race on groupInput before opening modal
             openAddGroupBtn.addEventListener('mousedown', (e) => {
                 e.preventDefault();
             });
