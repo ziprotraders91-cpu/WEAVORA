@@ -40,7 +40,7 @@ export const JwtModule = {
     _keydownHandler: null,
 
     render() {
-        return `<div class="workspace-container" id="jwtRoot"></div>`;
+        return `<div class="workspace-container workspace-container--fixed" id="jwtRoot"></div>`;
     },
 
     mount(context = {}) {
@@ -141,13 +141,13 @@ export const JwtModule = {
                 <button type="button" class="btn-secondary" data-jwt-action="exit-dash">← Dashboard [Esc]</button>
             </div>
 
-            <div class="tally-side-panel jwt-panel-narrow">
+            <div class="tally-side-panel jwt-panel-narrow" style="flex:1; min-height:0; margin-bottom:0;">
                 <div class="tally-side-header">
                     <span>Jobwork Groups</span>
                     <span class="tally-sub">Total In JobWork: ${snap.totals.pending} Pcs</span>
                 </div>
-                <div class="tally-side-list jwt-list-tall">${rowsHtml}</div>
-                <div class="tally-side-footer">↑ ↓ Navigate · Enter Open Group · Esc Dashboard</div>
+                <div class="tally-side-list" style="max-height:none; flex:1;">${rowsHtml}</div>
+                <div class="tally-side-footer">↑ ↓ Navigate · Enter Open Group · Esc / Backspace Dashboard</div>
             </div>
         `;
     },
@@ -199,8 +199,8 @@ export const JwtModule = {
                 <button type="button" class="btn-secondary" data-jwt-action="back-groups">← Back to Groups [Esc]</button>
             </div>
 
-            <div class="card jwt-panel-narrow">
-                <div class="register-toolbar">
+            <div class="card jwt-panel-narrow" style="flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; margin-bottom:0;">
+                <div class="register-toolbar" style="flex-shrink:0;">
                     <div>
                         <h3>${Utils.escapeHtml(group.name)} Workers</h3>
                         <span class="card-subtitle">${workers.length} worker(s)</span>
@@ -210,13 +210,13 @@ export const JwtModule = {
                     </div>
                 </div>
 
-                <div class="tally-side-panel" style="box-shadow:none;">
+                <div class="tally-side-panel" style="box-shadow:none; flex:1; min-height:0;">
                     <div class="tally-side-header">
                         <span>Select Jobworker</span>
                         <span class="tally-sub">↑ ↓ Move · Enter Open</span>
                     </div>
-                    <div class="tally-side-list jwt-list-tall">${listHtml}</div>
-                    <div class="tally-side-footer">↑ ↓ Navigate · Enter Open Worker · Esc Groups</div>
+                    <div class="tally-side-list" style="max-height:none; flex:1;">${listHtml}</div>
+                    <div class="tally-side-footer">↑ ↓ Navigate · Enter Open Worker · Esc / Backspace Groups</div>
                 </div>
             </div>
         `;
@@ -266,31 +266,33 @@ export const JwtModule = {
                 <button type="button" class="btn-secondary" data-jwt-action="back-workers">← Back to Workers [Esc]</button>
             </div>
 
-            <div class="jwt-stat-strip">
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Total Out</span>
-                    <strong>${worker.diya} Pcs</strong>
+            <div class="workspace-scroll-body">
+                <div class="jwt-stat-strip">
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Total Out</span>
+                        <strong>${worker.diya} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Total In</span>
+                        <strong>${worker.aai} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Lott / Damage</span>
+                        <strong>${worker.lott} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat jwt-mini-stat--accent">
+                        <span class="card-subtitle">Currently Pending</span>
+                        <strong>${worker.pending} Pcs</strong>
+                    </div>
                 </div>
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Total In</span>
-                    <strong>${worker.aai} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Lott / Damage</span>
-                    <strong>${worker.lott} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat jwt-mini-stat--accent">
-                    <span class="card-subtitle">Currently Pending</span>
-                    <strong>${worker.pending} Pcs</strong>
-                </div>
-            </div>
 
-            <div class="tally-panel jwt-panel-narrow">
-                <div class="tally-header">
-                    <span>${Utils.escapeHtml(worker.name)} (${Utils.escapeHtml(group.name)})</span>
-                    <span class="tally-sub">1 / 2 / 3 / H</span>
+                <div class="tally-panel jwt-panel-narrow">
+                    <div class="tally-header">
+                        <span>${Utils.escapeHtml(worker.name)} (${Utils.escapeHtml(group.name)})</span>
+                        <span class="tally-sub">1 / 2 / 3 / H</span>
+                    </div>
+                    <div class="tally-list">${itemsHtml}</div>
                 </div>
-                <div class="tally-list">${itemsHtml}</div>
             </div>
         `;
     },
@@ -348,124 +350,126 @@ export const JwtModule = {
                 <button type="button" class="btn-secondary" data-jwt-action="back-worker-menu">← Back [Esc]</button>
             </div>
 
-            <div class="tally-ledger-layout">
-                <!-- Left Voucher Card -->
-                <div class="card tally-form-card">
-                    <div class="card-title-row">
-                        <h3>${isOut ? 'Outward Batch Entry' : 'Inward Return Entry'}</h3>
-                        <span class="card-subtitle"><kbd>Enter</kbd> next · <kbd>Ctrl+Enter</kbd> Save</span>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-col">
-                            <label for="jwtVchDate">Date</label>
-                            <input type="date" id="jwtVchDate" value="${Utils.escapeHtml(this.vchMeta.date)}">
+            <div class="workspace-scroll-body">
+                <div class="tally-ledger-layout">
+                    <!-- Left Voucher Card -->
+                    <div class="card tally-form-card">
+                        <div class="card-title-row">
+                            <h3>${isOut ? 'Outward Batch Entry' : 'Inward Return Entry'}</h3>
+                            <span class="card-subtitle"><kbd>Enter</kbd> next · <kbd>Ctrl+Enter</kbd> Save</span>
                         </div>
-                        ${isOutstationOut ? `
-                            <div class="form-col form-col--wide">
-                                <label for="jwtVchFirm">Billing Firm (Apni Firm)</label>
-                                <input type="text" id="jwtVchFirm" value="${Utils.escapeHtml(this.vchMeta.firmName)}" placeholder="Select firm from right panel...">
-                            </div>
-                            <div class="form-col">
-                                <label for="jwtVchJwNo">JW Challan No.</label>
-                                <input type="text" id="jwtVchJwNo" value="${Utils.escapeHtml(this.vchMeta.jwNo)}" placeholder="JW-001">
-                            </div>
-                        ` : ''}
-                    </div>
 
-                    ${isOutstationOut ? `
                         <div class="form-row">
                             <div class="form-col">
-                                <label for="jwtVchTrans">Transport</label>
-                                <input type="text" id="jwtVchTrans" value="${Utils.escapeHtml(this.vchMeta.transport)}" placeholder="Transport name">
+                                <label for="jwtVchDate">Date</label>
+                                <input type="date" id="jwtVchDate" value="${Utils.escapeHtml(this.vchMeta.date)}">
                             </div>
-                            <div class="form-col">
-                                <label for="jwtVchLr">L.R. No.</label>
-                                <input type="text" id="jwtVchLr" value="${Utils.escapeHtml(this.vchMeta.lrNo)}" placeholder="LR number">
-                            </div>
-                            <div class="form-col form-col--wide">
-                                <label for="jwtVchDesign">Design / Work Note</label>
-                                <input type="text" id="jwtVchDesign" value="${Utils.escapeHtml(this.vchMeta.designNote)}" placeholder="e.g. Diamond / Heavy Pallu">
-                            </div>
+                            ${isOutstationOut ? `
+                                <div class="form-col form-col--wide">
+                                    <label for="jwtVchFirm">Billing Firm (Apni Firm)</label>
+                                    <input type="text" id="jwtVchFirm" value="${Utils.escapeHtml(this.vchMeta.firmName)}" placeholder="Select firm from right panel...">
+                                </div>
+                                <div class="form-col">
+                                    <label for="jwtVchJwNo">JW Challan No.</label>
+                                    <input type="text" id="jwtVchJwNo" value="${Utils.escapeHtml(this.vchMeta.jwNo)}" placeholder="JW-001">
+                                </div>
+                            ` : ''}
                         </div>
-                    ` : ''}
 
-                    <div class="form-row form-row--align-end">
-                        <div class="form-col form-col--wide">
-                            <label for="jwtVchKariger">1. Kariger / Loom Name</label>
-                            <input type="text" id="jwtVchKariger" value="${Utils.escapeHtml(this.vchSelectedMaker || '')}" placeholder="${this.vchBatch.length ? 'Blank + Enter to Save · or type Kariger' : 'Select Kariger from side list...'}">
-                        </div>
-                        <div class="form-col form-col--wide">
-                            <label for="jwtVchStage">2. Design &amp; Stage</label>
-                            <input type="text" id="jwtVchStage" placeholder="Pick stage from side list..." readonly>
-                        </div>
-                    </div>
-
-                    <div class="form-row form-row--align-end">
-                        ${!isOut ? `
-                            <div class="form-col form-col--wide">
-                                <label for="jwtVchDest">Return Status / Next Step</label>
-                                <select id="jwtVchDest">
-                                    <option value="unfinished">Next Jobwork (Unfinished in Godam)</option>
-                                    <option value="finished">Finished (Complete Saree)</option>
-                                    <option value="lott">Lott / Damage</option>
-                                </select>
+                        ${isOutstationOut ? `
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label for="jwtVchTrans">Transport</label>
+                                    <input type="text" id="jwtVchTrans" value="${Utils.escapeHtml(this.vchMeta.transport)}" placeholder="Transport name">
+                                </div>
+                                <div class="form-col">
+                                    <label for="jwtVchLr">L.R. No.</label>
+                                    <input type="text" id="jwtVchLr" value="${Utils.escapeHtml(this.vchMeta.lrNo)}" placeholder="LR number">
+                                </div>
+                                <div class="form-col form-col--wide">
+                                    <label for="jwtVchDesign">Design / Work Note</label>
+                                    <input type="text" id="jwtVchDesign" value="${Utils.escapeHtml(this.vchMeta.designNote)}" placeholder="e.g. Diamond / Heavy Pallu">
+                                </div>
                             </div>
                         ` : ''}
-                        <div class="form-col form-col--small">
-                            <label for="jwtVchQty">3. Pcs</label>
-                            <input type="number" id="jwtVchQty" min="1" placeholder="0">
+
+                        <div class="form-row form-row--align-end">
+                            <div class="form-col form-col--wide">
+                                <label for="jwtVchKariger">1. Kariger / Loom Name</label>
+                                <input type="text" id="jwtVchKariger" value="${Utils.escapeHtml(this.vchSelectedMaker || '')}" placeholder="${this.vchBatch.length ? 'Blank + Enter to Save · or type Kariger' : 'Select Kariger from side list...'}">
+                            </div>
+                            <div class="form-col form-col--wide">
+                                <label for="jwtVchStage">2. Design &amp; Stage</label>
+                                <input type="text" id="jwtVchStage" placeholder="Pick stage from side list..." readonly>
+                            </div>
                         </div>
-                        <div class="form-col form-col--auto">
-                            <button type="button" class="btn-outline" id="jwtVchAddBtn" data-jwt-action="vch-add">+ Add to Batch</button>
-                        </div>
-                    </div>
 
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Kariger</th>
-                                    <th>Design</th>
-                                    <th>Current Stage</th>
-                                    ${!isOut ? '<th>Return As</th>' : ''}
-                                    <th>Pcs</th>
-                                    <th class="col-action">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>${batchRows}</tbody>
-                        </table>
-                    </div>
-
-                    <div class="batch-footer">
-                        <span class="batch-total-text">Batch Total: <strong>${totalBatchPcs}</strong> Pcs (${this.vchBatch.length} item)</span>
-                        <button type="button" class="btn-primary" data-jwt-action="vch-ask-save">Save Entry [Ctrl+Enter]</button>
-                    </div>
-
-                    <!-- Accept Bar -->
-                    <div id="jwtVchAcceptBox" class="tally-accept-box ${this.vchAcceptOpen ? '' : 'hidden'}">
-                        <span class="tally-accept-question">Accept?</span>
-                        <div class="tally-accept-btns" style="flex-wrap:wrap;">
-                            <button type="button" class="accept-choice-btn is-active" id="jwtVchYesBtn" data-jwt-action="vch-commit" data-print="">Yes [Y]</button>
-                            <button type="button" class="accept-choice-btn" data-jwt-action="vch-commit" data-print="challan">Print Challan [P]</button>
-                            ${isOutstationOut ? `
-                                <button type="button" class="accept-choice-btn" data-jwt-action="vch-commit" data-print="slip">Slip [L]</button>
-                                <button type="button" class="accept-choice-btn" data-jwt-action="vch-commit" data-print="both">Both [B]</button>
+                        <div class="form-row form-row--align-end">
+                            ${!isOut ? `
+                                <div class="form-col form-col--wide">
+                                    <label for="jwtVchDest">Return Status / Next Step</label>
+                                    <select id="jwtVchDest">
+                                        <option value="unfinished">Next Jobwork (Unfinished in Godam)</option>
+                                        <option value="finished">Finished (Complete Saree)</option>
+                                        <option value="lott">Lott / Damage</option>
+                                    </select>
+                                </div>
                             ` : ''}
-                            <button type="button" class="accept-choice-btn" data-jwt-action="vch-cancel-accept">No [N]</button>
+                            <div class="form-col form-col--small">
+                                <label for="jwtVchQty">3. Pcs</label>
+                                <input type="number" id="jwtVchQty" min="1" placeholder="0">
+                            </div>
+                            <div class="form-col form-col--auto">
+                                <button type="button" class="btn-outline" id="jwtVchAddBtn" data-jwt-action="vch-add">+ Add to Batch</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap" style="max-height:240px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kariger</th>
+                                        <th>Design</th>
+                                        <th>Current Stage</th>
+                                        ${!isOut ? '<th>Return As</th>' : ''}
+                                        <th>Pcs</th>
+                                        <th class="col-action">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${batchRows}</tbody>
+                            </table>
+                        </div>
+
+                        <div class="batch-footer">
+                            <span class="batch-total-text">Batch Total: <strong>${totalBatchPcs}</strong> Pcs (${this.vchBatch.length} item)</span>
+                            <button type="button" class="btn-primary" data-jwt-action="vch-ask-save">Save Entry [Ctrl+Enter]</button>
+                        </div>
+
+                        <!-- Accept Bar -->
+                        <div id="jwtVchAcceptBox" class="tally-accept-box ${this.vchAcceptOpen ? '' : 'hidden'}">
+                            <span class="tally-accept-question">Accept?</span>
+                            <div class="tally-accept-btns" style="flex-wrap:wrap;">
+                                <button type="button" class="accept-choice-btn is-active" id="jwtVchYesBtn" data-jwt-action="vch-commit" data-print="">Yes [Y]</button>
+                                <button type="button" class="accept-choice-btn" data-jwt-action="vch-commit" data-print="challan">Print Challan [P]</button>
+                                ${isOutstationOut ? `
+                                    <button type="button" class="accept-choice-btn" data-jwt-action="vch-commit" data-print="slip">Slip [L]</button>
+                                    <button type="button" class="accept-choice-btn" data-jwt-action="vch-commit" data-print="both">Both [B]</button>
+                                ` : ''}
+                                <button type="button" class="accept-choice-btn" data-jwt-action="vch-cancel-accept">No [N]</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Right Live Picker Panel -->
-                <aside class="tally-side-panel">
-                    <div class="tally-side-header">
-                        <span id="jwtVchRightTitle">1. List of Karigers</span>
-                        <span class="tally-sub" id="jwtVchRightCount">0</span>
-                    </div>
-                    <div class="tally-side-list" id="jwtVchRightList"></div>
-                    <div class="tally-side-footer">↑ ↓ Select · Enter Pick · Esc Step Back</div>
-                </aside>
+                    <!-- Right Live Picker Panel -->
+                    <aside class="tally-side-panel">
+                        <div class="tally-side-header">
+                            <span id="jwtVchRightTitle">1. List of Karigers</span>
+                            <span class="tally-sub" id="jwtVchRightCount">0</span>
+                        </div>
+                        <div class="tally-side-list" id="jwtVchRightList"></div>
+                        <div class="tally-side-footer">↑ ↓ Select · Enter Pick · Esc / Backspace Step Back</div>
+                    </aside>
+                </div>
             </div>
         `;
     },
@@ -777,38 +781,40 @@ export const JwtModule = {
                 </div>
             </div>
 
-            ${viewVoucher ? this._tplRegisterViewBox(viewVoucher) : ''}
-            ${editVoucher ? this._tplRegisterEditBox(editVoucher) : ''}
-            ${deleteVoucher ? this._tplRegisterDeleteBox(deleteVoucher) : ''}
-            ${printVoucher ? this._tplRegisterPrintBox(printVoucher) : ''}
+            <div class="workspace-scroll-body">
+                ${viewVoucher ? this._tplRegisterViewBox(viewVoucher) : ''}
+                ${editVoucher ? this._tplRegisterEditBox(editVoucher) : ''}
+                ${deleteVoucher ? this._tplRegisterDeleteBox(deleteVoucher) : ''}
+                ${printVoucher ? this._tplRegisterPrintBox(printVoucher) : ''}
 
-            <div class="card">
-                <div class="register-toolbar">
-                    <div>
-                        <h3>Voucher History</h3>
-                        <span class="card-subtitle">${filtered.length} entries</span>
+                <div class="card">
+                    <div class="register-toolbar">
+                        <div>
+                            <h3>Voucher History</h3>
+                            <span class="card-subtitle">${filtered.length} entries</span>
+                        </div>
+                        <div class="register-filters">
+                            <input type="date" id="jwtRegFrom" value="${Utils.escapeHtml(this.regDateFrom)}" title="From Date" style="width:145px;">
+                            <input type="date" id="jwtRegTo" value="${Utils.escapeHtml(this.regDateTo)}" title="To Date" style="width:145px;">
+                            <input type="text" id="jwtRegSearch" value="${Utils.escapeHtml(this.regSearch)}" placeholder="Search design, kariger, JW...">
+                        </div>
                     </div>
-                    <div class="register-filters">
-                        <input type="date" id="jwtRegFrom" value="${Utils.escapeHtml(this.regDateFrom)}" title="From Date" style="width:145px;">
-                        <input type="date" id="jwtRegTo" value="${Utils.escapeHtml(this.regDateTo)}" title="To Date" style="width:145px;">
-                        <input type="text" id="jwtRegSearch" value="${Utils.escapeHtml(this.regSearch)}" placeholder="Search design, kariger, JW...">
-                    </div>
-                </div>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Type</th>
-                                <th>Kariger / Design Details</th>
-                                <th>Total</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rowsHtml}</tbody>
-                    </table>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Kariger / Design Details</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         `;
@@ -1161,7 +1167,7 @@ export const JwtModule = {
                 else if (k === 'p') { e.preventDefault(); e.stopPropagation(); this._commitVch('challan'); }
                 else if (k === 'l' && isOutst) { e.preventDefault(); e.stopPropagation(); this._commitVch('slip'); }
                 else if (k === 'b' && isOutst) { e.preventDefault(); e.stopPropagation(); this._commitVch('both'); }
-                else if (k === 'n') {
+                else if (k === 'n' || e.key === 'Escape' || e.key === 'Backspace') {
                     e.preventDefault();
                     e.stopPropagation();
                     this.vchAcceptOpen = false;
@@ -1339,8 +1345,11 @@ export const JwtModule = {
 
     _bindGlobalKeydown() {
         this._keydownHandler = (e) => {
-            if (Utils.isInputElement(e.target)) return;
-            if (e.key === 'Escape') {
+            const isGoBack =
+                e.key === 'Escape' ||
+                (e.key === 'Backspace' && !Utils.isEditableInput(e.target));
+
+            if (isGoBack) {
                 e.preventDefault();
                 if (this.view === 'voucher') {
                     if (this.vchAcceptOpen) {
@@ -1418,6 +1427,8 @@ export const JwtModule = {
                 }
                 return;
             }
+
+            if (Utils.isInputElement(e.target)) return;
 
             // Arrow navigation in Groups / Workers / Worker Menu
             if (['groups', 'workers', 'worker-menu'].includes(this.view)) {
