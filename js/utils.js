@@ -64,5 +64,21 @@ export const Utils = {
         if (!target) return false;
         const tag = target.tagName ? target.tagName.toUpperCase() : '';
         return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(target.isContentEditable);
+    },
+
+    isEditableInput(target) {
+        if (!target) return false;
+        if (target.isContentEditable) return true;
+        const tag = target.tagName ? target.tagName.toUpperCase() : '';
+        if (tag === 'TEXTAREA') {
+            return !target.readOnly && !target.disabled;
+        }
+        if (tag === 'INPUT') {
+            if (target.readOnly || target.disabled) return false;
+            const nonTextTypes = ['button', 'submit', 'reset', 'checkbox', 'radio', 'file', 'image'];
+            const type = (target.type || 'text').toLowerCase();
+            return !nonTextTypes.includes(type);
+        }
+        return false;
     }
 };
