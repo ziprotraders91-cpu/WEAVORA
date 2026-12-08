@@ -24,7 +24,7 @@ export const JwtRegisterModule = {
     _keydownHandler: null,
 
     render() {
-        return `<div class="workspace-container" id="jwtRegRoot"></div>`;
+        return `<div class="workspace-container workspace-container--fixed" id="jwtRegRoot"></div>`;
     },
 
     mount(context = {}) {
@@ -146,73 +146,75 @@ export const JwtRegisterModule = {
                 <button type="button" class="btn-secondary" data-reg-action="exit-dash">← Dashboard [Esc]</button>
             </div>
 
-            <div class="jwt-stat-strip">
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Total Out (All Workers)</span>
-                    <strong>${totalOut} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Total Returned (In)</span>
-                    <strong>${totalIn} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Total Lott / Damage</span>
-                    <strong>${snap.totals.lott} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat jwt-mini-stat--accent">
-                    <span class="card-subtitle">Currently Pending</span>
-                    <strong>${snap.totals.pending} Pcs</strong>
-                </div>
-            </div>
-
-            ${viewV ? this._tplView(viewV) : ''}
-            ${editV ? this._tplEdit(editV) : ''}
-            ${delV ? this._tplDelete(delV) : ''}
-            ${printV ? this._tplPrint(printV) : ''}
-
-            <div class="card">
-                <div class="register-toolbar">
-                    <div>
-                        <h3>All Jobwork Entries</h3>
-                        <span class="card-subtitle">${filtered.length} entries</span>
+            <div class="workspace-scroll-body">
+                <div class="jwt-stat-strip">
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Total Out (All Workers)</span>
+                        <strong>${totalOut} Pcs</strong>
                     </div>
-                    <div class="register-filters">
-                        <select id="jwtAllGroupFilter" aria-label="Filter by group">
-                            <option value="">All Groups</option>
-                            ${groupOpts}
-                        </select>
-                        <select id="jwtAllDirFilter" aria-label="Filter by direction" style="width:120px;">
-                            <option value="" ${this.dirFilter === '' ? 'selected' : ''}>Out &amp; In</option>
-                            <option value="out" ${this.dirFilter === 'out' ? 'selected' : ''}>Only Out</option>
-                            <option value="in" ${this.dirFilter === 'in' ? 'selected' : ''}>Only In</option>
-                        </select>
-                        <select id="jwtAllStatusFilter" aria-label="Filter by status" style="width:140px;">
-                            <option value="" ${this.statusFilter === '' ? 'selected' : ''}>All Status</option>
-                            <option value="Pending" ${this.statusFilter === 'Pending' ? 'selected' : ''}>Pending</option>
-                            <option value="Partial" ${this.statusFilter === 'Partial' ? 'selected' : ''}>Partial</option>
-                            <option value="Completed" ${this.statusFilter === 'Completed' ? 'selected' : ''}>Completed</option>
-                        </select>
-                        <input type="date" id="jwtAllFrom" value="${Utils.escapeHtml(this.dateFrom)}" style="width:140px;" title="From Date">
-                        <input type="date" id="jwtAllTo" value="${Utils.escapeHtml(this.dateTo)}" style="width:140px;" title="To Date">
-                        <input type="text" id="jwtAllSearch" value="${Utils.escapeHtml(this.searchTerm)}" placeholder="Search worker, kariger, design...">
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Total Returned (In)</span>
+                        <strong>${totalIn} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Total Lott / Damage</span>
+                        <strong>${snap.totals.lott} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat jwt-mini-stat--accent">
+                        <span class="card-subtitle">Currently Pending</span>
+                        <strong>${snap.totals.pending} Pcs</strong>
                     </div>
                 </div>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Jobworker</th>
-                                <th>Type</th>
-                                <th>Kariger / Design Details</th>
-                                <th>Total</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rowsHtml}</tbody>
-                    </table>
+                ${viewV ? this._tplView(viewV) : ''}
+                ${editV ? this._tplEdit(editV) : ''}
+                ${delV ? this._tplDelete(delV) : ''}
+                ${printV ? this._tplPrint(printV) : ''}
+
+                <div class="card">
+                    <div class="register-toolbar">
+                        <div>
+                            <h3>All Jobwork Entries</h3>
+                            <span class="card-subtitle">${filtered.length} entries</span>
+                        </div>
+                        <div class="register-filters">
+                            <select id="jwtAllGroupFilter" aria-label="Filter by group">
+                                <option value="">All Groups</option>
+                                ${groupOpts}
+                            </select>
+                            <select id="jwtAllDirFilter" aria-label="Filter by direction" style="width:120px;">
+                                <option value="" ${this.dirFilter === '' ? 'selected' : ''}>Out &amp; In</option>
+                                <option value="out" ${this.dirFilter === 'out' ? 'selected' : ''}>Only Out</option>
+                                <option value="in" ${this.dirFilter === 'in' ? 'selected' : ''}>Only In</option>
+                            </select>
+                            <select id="jwtAllStatusFilter" aria-label="Filter by status" style="width:140px;">
+                                <option value="" ${this.statusFilter === '' ? 'selected' : ''}>All Status</option>
+                                <option value="Pending" ${this.statusFilter === 'Pending' ? 'selected' : ''}>Pending</option>
+                                <option value="Partial" ${this.statusFilter === 'Partial' ? 'selected' : ''}>Partial</option>
+                                <option value="Completed" ${this.statusFilter === 'Completed' ? 'selected' : ''}>Completed</option>
+                            </select>
+                            <input type="date" id="jwtAllFrom" value="${Utils.escapeHtml(this.dateFrom)}" style="width:140px;" title="From Date">
+                            <input type="date" id="jwtAllTo" value="${Utils.escapeHtml(this.dateTo)}" style="width:140px;" title="To Date">
+                            <input type="text" id="jwtAllSearch" value="${Utils.escapeHtml(this.searchTerm)}" placeholder="Search worker, kariger, design...">
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Jobworker</th>
+                                    <th>Type</th>
+                                    <th>Kariger / Design Details</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         `;
@@ -454,7 +456,11 @@ export const JwtRegisterModule = {
 
     _bindKeydown() {
         this._keydownHandler = (e) => {
-            if (e.key === 'Escape') {
+            const isGoBack =
+                e.key === 'Escape' ||
+                (e.key === 'Backspace' && !Utils.isEditableInput(e.target));
+
+            if (isGoBack) {
                 e.preventDefault();
                 if (this.viewId || this.editId || this.deleteId || this.printId) {
                     this._resetPanels();
