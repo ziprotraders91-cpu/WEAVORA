@@ -24,9 +24,9 @@ export const AlterLedgerModule = {
 
     render() {
         return `
-            <div class="workspace-container" id="alterLedgerScreen">
+            <div class="workspace-container workspace-container--fixed" id="alterLedgerScreen">
                 <!-- VIEW 1: SELECT LEDGER LIST -->
-                <div id="alterSelectView">
+                <div id="alterSelectView" style="flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden;">
                     <div class="stock-header-row">
                         <div>
                             <h2 class="workspace-heading">Alter Ledger</h2>
@@ -35,8 +35,8 @@ export const AlterLedgerModule = {
                         <button type="button" class="btn-secondary" id="alterBackToDashBtn">← Dashboard [Esc]</button>
                     </div>
 
-                    <div class="card">
-                        <div class="register-toolbar">
+                    <div class="card" style="flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; margin-bottom:0;">
+                        <div class="register-toolbar" style="flex-shrink:0;">
                             <div>
                                 <h3>List of Ledgers</h3>
                                 <span class="card-subtitle" id="alterListCount">0 ledgers</span>
@@ -49,21 +49,21 @@ export const AlterLedgerModule = {
                             </div>
                         </div>
 
-                        <div class="tally-side-panel" style="box-shadow:none;">
+                        <div class="tally-side-panel" style="box-shadow:none; flex:1; min-height:0;">
                             <div class="tally-side-header">
                                 <span>Select Ledger to Alter</span>
                                 <span class="tally-sub">↑ ↓ Move · Enter Open</span>
                             </div>
-                            <div class="tally-side-list" id="alterLedgerList" style="max-height: 380px;"></div>
+                            <div class="tally-side-list" id="alterLedgerList" style="max-height:none; flex:1;"></div>
                             <div class="tally-side-footer">
-                                Type to search · ↑ ↓ Navigate · Enter Edit · Esc Dashboard
+                                Type to search · ↑ ↓ Navigate · Enter Edit · Esc / Backspace Back
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- VIEW 2: EDIT SELECTED LEDGER -->
-                <div id="alterEditView" class="hidden">
+                <div id="alterEditView" class="hidden" style="flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden;">
                     <div class="stock-header-row">
                         <div>
                             <h2 class="workspace-heading" id="alterEditHeading">Alter Ledger</h2>
@@ -72,77 +72,79 @@ export const AlterLedgerModule = {
                         <button type="button" class="btn-secondary" id="alterBackToListBtn">← Back to List [Esc]</button>
                     </div>
 
-                    <div class="tally-ledger-layout">
-                        <!-- Left: Edit Form -->
-                        <div class="card tally-form-card">
-                            <div class="card-title-row">
-                                <h3>Edit Account Details</h3>
-                                <span class="card-subtitle"><kbd>Enter</kbd> next · <kbd>Ctrl+A</kbd> Save · <kbd>Alt+D</kbd> Delete</span>
-                            </div>
-
-                            <form id="alterLedgerForm" autocomplete="off">
-                                <div class="tally-field-row">
-                                    <label for="alterName" id="alterNameLabel">Ledger / Kariger Name</label>
-                                    <input type="text" id="alterName" placeholder="Enter name..." autocomplete="off">
+                    <div class="workspace-scroll-body">
+                        <div class="tally-ledger-layout">
+                            <!-- Left: Edit Form -->
+                            <div class="card tally-form-card">
+                                <div class="card-title-row">
+                                    <h3>Edit Account Details</h3>
+                                    <span class="card-subtitle"><kbd>Enter</kbd> next · <kbd>Ctrl+A</kbd> Save · <kbd>Alt+D</kbd> Delete</span>
                                 </div>
 
-                                <div class="tally-field-row">
-                                    <label for="alterGroupInput">Under (Group)</label>
-                                    <input type="text" id="alterGroupInput" placeholder="Type to filter or ↑ ↓" autocomplete="off">
-                                </div>
+                                <form id="alterLedgerForm" autocomplete="off">
+                                    <div class="tally-field-row">
+                                        <label for="alterName" id="alterNameLabel">Ledger / Kariger Name</label>
+                                        <input type="text" id="alterName" placeholder="Enter name..." autocomplete="off">
+                                    </div>
 
-                                <div class="tally-field-row hidden" id="alterGstRow">
-                                    <label for="alterGst">GST No.</label>
-                                    <input type="text" id="alterGst" placeholder="e.g. 24AAAAA0000A1Z5" maxlength="15" style="text-transform:uppercase;">
-                                </div>
+                                    <div class="tally-field-row">
+                                        <label for="alterGroupInput">Under (Group)</label>
+                                        <input type="text" id="alterGroupInput" placeholder="Type to filter or ↑ ↓" autocomplete="off">
+                                    </div>
 
-                                <div class="tally-field-row" id="alterMobileRow">
-                                    <label for="alterMobile">Mobile No.</label>
-                                    <input type="tel" id="alterMobile" placeholder="Enter mobile number" maxlength="15">
-                                </div>
+                                    <div class="tally-field-row hidden" id="alterGstRow">
+                                        <label for="alterGst">GST No.</label>
+                                        <input type="text" id="alterGst" placeholder="e.g. 24AAAAA0000A1Z5" maxlength="15" style="text-transform:uppercase;">
+                                    </div>
 
-                                <div class="tally-field-row hidden" id="alterAddressRow">
-                                    <label for="alterAddress">Address</label>
-                                    <input type="text" id="alterAddress" placeholder="Enter full address / city">
-                                </div>
+                                    <div class="tally-field-row" id="alterMobileRow">
+                                        <label for="alterMobile">Mobile No.</label>
+                                        <input type="tel" id="alterMobile" placeholder="Enter mobile number" maxlength="15">
+                                    </div>
 
-                                <div class="tally-field-row hidden" id="alterAgentRow">
-                                    <label for="alterAgentInput">Agent</label>
-                                    <input type="text" id="alterAgentInput" placeholder="Select agent using ↑ ↓ or type..." autocomplete="off">
-                                </div>
+                                    <div class="tally-field-row hidden" id="alterAddressRow">
+                                        <label for="alterAddress">Address</label>
+                                        <input type="text" id="alterAddress" placeholder="Enter full address / city">
+                                    </div>
 
-                                <div class="tally-form-actions" style="justify-content: space-between;">
-                                    <button type="button" class="btn-secondary" id="alterDeleteBtn" style="border-color: var(--danger); color: var(--danger);">
-                                        Delete [Alt+D]
-                                    </button>
-                                    <div style="display:flex; gap:10px;">
-                                        <button type="button" class="btn-secondary" id="alterCancelEditBtn">Cancel [Esc]</button>
-                                        <button type="button" class="btn-primary" id="alterSaveBtn">Update Ledger [Ctrl+A]</button>
+                                    <div class="tally-field-row hidden" id="alterAgentRow">
+                                        <label for="alterAgentInput">Agent</label>
+                                        <input type="text" id="alterAgentInput" placeholder="Select agent using ↑ ↓ or type..." autocomplete="off">
+                                    </div>
+
+                                    <div class="tally-form-actions" style="justify-content: space-between;">
+                                        <button type="button" class="btn-secondary" id="alterDeleteBtn" style="border-color: var(--danger); color: var(--danger);">
+                                            Delete [Alt+D]
+                                        </button>
+                                        <div style="display:flex; gap:10px;">
+                                            <button type="button" class="btn-secondary" id="alterCancelEditBtn">Cancel [Esc]</button>
+                                            <button type="button" class="btn-primary" id="alterSaveBtn">Update Ledger [Ctrl+A]</button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <!-- Accept? / Delete? Confirmation Box -->
+                                <div id="alterConfirmBox" class="tally-accept-box hidden" role="region" aria-label="Confirm action">
+                                    <span class="tally-accept-question" id="alterConfirmQuestion">Accept?</span>
+                                    <div class="tally-accept-btns">
+                                        <button type="button" class="accept-choice-btn is-active" id="alterConfirmYesBtn">Yes [Y]</button>
+                                        <button type="button" class="accept-choice-btn" id="alterConfirmNoBtn">No [N]</button>
                                     </div>
                                 </div>
-                            </form>
+                            </div>
 
-                            <!-- Accept? / Delete? Confirmation Box -->
-                            <div id="alterConfirmBox" class="tally-accept-box hidden" role="region" aria-label="Confirm action">
-                                <span class="tally-accept-question" id="alterConfirmQuestion">Accept?</span>
-                                <div class="tally-accept-btns">
-                                    <button type="button" class="accept-choice-btn is-active" id="alterConfirmYesBtn">Yes [Y]</button>
-                                    <button type="button" class="accept-choice-btn" id="alterConfirmNoBtn">No [N]</button>
+                            <!-- Right: Tally Group / Agent Selection Panel -->
+                            <aside class="tally-side-panel" aria-label="Group or Agent List">
+                                <div class="tally-side-header">
+                                    <span id="alterSideTitle">List of Groups</span>
+                                    <span class="tally-sub">↑ ↓ Select</span>
                                 </div>
-                            </div>
+                                <div class="tally-side-list" id="alterSideContainer"></div>
+                                <div class="tally-side-footer" id="alterSideHint">
+                                    ↑ ↓ Select · Enter Confirm
+                                </div>
+                            </aside>
                         </div>
-
-                        <!-- Right: Tally Group / Agent Selection Panel -->
-                        <aside class="tally-side-panel" aria-label="Group or Agent List">
-                            <div class="tally-side-header">
-                                <span id="alterSideTitle">List of Groups</span>
-                                <span class="tally-sub">↑ ↓ Select</span>
-                            </div>
-                            <div class="tally-side-list" id="alterSideContainer"></div>
-                            <div class="tally-side-footer" id="alterSideHint">
-                                ↑ ↓ Select · Enter Confirm
-                            </div>
-                        </aside>
                     </div>
                 </div>
             </div>
@@ -630,6 +632,7 @@ export const AlterLedgerModule = {
         const groupFilterSelect = document.getElementById('alterGroupFilter');
         const ledgerListContainer = document.getElementById('alterLedgerList');
 
+        const editForm = document.getElementById('alterLedgerForm');
         const backToListBtn = document.getElementById('alterBackToListBtn');
         const cancelEditBtn = document.getElementById('alterCancelEditBtn');
         const saveBtn = document.getElementById('alterSaveBtn');
@@ -646,6 +649,10 @@ export const AlterLedgerModule = {
         const confirmBox = document.getElementById('alterConfirmBox');
         const confirmYesBtn = document.getElementById('alterConfirmYesBtn');
         const confirmNoBtn = document.getElementById('alterConfirmNoBtn');
+
+        if (editForm) {
+            editForm.addEventListener('submit', (e) => e.preventDefault());
+        }
 
         if (backToDashBtn) {
             backToDashBtn.addEventListener('click', () => {
@@ -835,7 +842,7 @@ export const AlterLedgerModule = {
                 if (k === 'y') {
                     e.preventDefault();
                     executeConfirmYes();
-                } else if (k === 'n' || e.key === 'Escape') {
+                } else if (k === 'n' || e.key === 'Escape' || e.key === 'Backspace') {
                     e.preventDefault();
                     e.stopPropagation();
                     this.closeConfirm('alterName');
@@ -872,7 +879,11 @@ export const AlterLedgerModule = {
                     return;
                 }
 
-                if (e.key === 'Escape') {
+                const isGoBack =
+                    e.key === 'Escape' ||
+                    (e.key === 'Backspace' && !Utils.isEditableInput(e.target));
+
+                if (isGoBack) {
                     e.preventDefault();
                     if (this.confirmMode) {
                         this.closeConfirm('alterName');
@@ -882,7 +893,11 @@ export const AlterLedgerModule = {
                     return;
                 }
             } else {
-                if (e.key === 'Escape') {
+                const isGoBack =
+                    e.key === 'Escape' ||
+                    (e.key === 'Backspace' && !Utils.isEditableInput(e.target));
+
+                if (isGoBack) {
                     e.preventDefault();
                     if (this._onExit) this._onExit();
                     return;
