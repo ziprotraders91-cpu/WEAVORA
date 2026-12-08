@@ -5,7 +5,7 @@ import { UI } from './ui.js';
 
 /**
  * Tally Module - Keyboard-Driven Navigation System
- * Automatically yields control when a plugin module is active inside #workspaceView
+ * Handles 1-9, A-B, 0 (Help), ArrowUp/ArrowDown, Enter, Escape, and Backspace Go-Back
  */
 export const Tally = {
     currentIndex: -1,
@@ -24,42 +24,77 @@ export const Tally = {
         return Array.from(document.querySelectorAll('#tallyList .tally-item'));
     },
 
+    _goBackFromGlobal() {
+        const modal = document.getElementById('helpModal');
+        if (modal && !modal.classList.contains('hidden')) {
+            UI.hideHelpModal();
+            return true;
+        }
+
+        const workspaceView = document.getElementById('workspaceView');
+        const isWorkspaceOpen = workspaceView && !workspaceView.classList.contains('hidden');
+        if (isWorkspaceOpen) {
+            this.clearHighlight();
+            UI.showTab('dashboard');
+            return true;
+        }
+
+        const stockContent = document.getElementById('stockContent');
+        const isStockOpen = stockContent && !stockContent.classList.contains('hidden');
+        if (isStockOpen) {
+            this.clearHighlight();
+            UI.showTab('dashboard');
+            return true;
+        }
+
+        return false;
+    },
+
     handleKeydown(e) {
         if (!Auth.isLoggedIn()) return;
 
         // Ignore browser shortcuts like Ctrl+A, Ctrl+C, Alt+C, etc.
         if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-        // Yield keyboard control when any active plugin module is open inside #workspaceView
+        // Yield keyboard control when an active plugin module is open inside #workspaceView
         const workspaceView = document.getElementById('workspaceView');
         const isWorkspaceOpen = workspaceView && !workspaceView.classList.contains('hidden');
         if (isWorkspaceOpen && UI.currentModule) {
+            // Still allow Escape to close Help modal if Help modal is open on top
+            if (e.key === 'Escape') {
+                const helpModal = document.getElementById('helpModal');
+                if (helpModal && !helpModal.classList.contains('hidden')) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    UI.hideHelpModal();
+                }
+            }
             return;
         }
 
         const key = (e.key || '').toLowerCase();
 
-        // Escape closes Help modal, exits placeholder view, or clears highlight
+        // Escape: Close modal, blur input, or Go Back to Dashboard
         if (e.key === 'Escape') {
-            const modal = document.getElementById('helpModal');
-            if (modal && !modal.classList.contains('hidden')) {
-                e.preventDefault();
-                UI.hideHelpModal();
-                return;
-            }
-
+            e.preventDefault();
             if (Utils.isInputElement(e.target)) {
                 e.target.blur();
             }
-
-            if (isWorkspaceOpen) {
-                e.preventDefault();
+            if (!this._goBackFromGlobal()) {
                 this.clearHighlight();
-                UI.showTab('dashboard');
+            }
+            return;
+        }
+
+        // Backspace: Never trigger browser back; Go Back when not typing in an editable input
+        if (e.key === 'Backspace') {
+            if (Utils.isEditableInput(e.target)) {
                 return;
             }
-
-            this.clearHighlight();
+            e.preventDefault();
+            if (!this._goBackFromGlobal()) {
+                this.clearHighlight();
+            }
             return;
         }
 
