@@ -244,7 +244,7 @@
                         <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
                         <span><kbd>Enter</kbd> Select</span>
                         <span><kbd>0</kbd> Help</span>
-                        <span><kbd>Esc</kbd> Reset</span>
+                        <span><kbd>Esc</kbd> <kbd>Backspace</kbd> Back</span>
                     </div>
                 </section>
 
@@ -253,7 +253,7 @@
 
                 <!-- TAB 2: STOCK IN -->
                 <section id="stockContent" class="hidden">
-                    <div class="workspace-container">
+                    <div class="workspace-container workspace-container--fixed">
                         <div class="stock-header-row">
                             <div>
                                 <h2 class="workspace-heading">Stock Inward</h2>
@@ -268,145 +268,148 @@
                             <button type="button" class="mode-pill" id="modeDirectBtn">Direct Purchase Inward</button>
                         </div>
 
-                        <!-- Batch Form Card -->
-                        <div id="batchTab" class="card">
-                            <div class="card-title-row">
-                                <h3>Kariger Batch Inward</h3>
-                                <span class="card-subtitle">Add multiple karigers under one design batch</span>
-                            </div>
+                        <!-- Independently Scrollable Body -->
+                        <div class="workspace-scroll-body">
+                            <!-- Batch Form Card -->
+                            <div id="batchTab" class="card">
+                                <div class="card-title-row">
+                                    <h3>Kariger Batch Inward</h3>
+                                    <span class="card-subtitle">Add multiple karigers under one design batch</span>
+                                </div>
 
-                            <div class="form-row">
-                                <div class="form-col">
-                                    <label for="batchDate">Batch Date</label>
-                                    <input type="date" id="batchDate">
+                                <div class="form-row">
+                                    <div class="form-col">
+                                        <label for="batchDate">Batch Date</label>
+                                        <input type="date" id="batchDate">
+                                    </div>
+                                    <div class="form-col form-col--wide">
+                                        <label for="batchDesign">Design Name / Code</label>
+                                        <input type="text" id="batchDesign" placeholder="e.g. Floral-01">
+                                    </div>
                                 </div>
-                                <div class="form-col form-col--wide">
-                                    <label for="batchDesign">Design Name / Code</label>
-                                    <input type="text" id="batchDesign" placeholder="e.g. Floral-01">
-                                </div>
-                            </div>
 
-                            <div class="form-row form-row--align-end">
-                                <div class="form-col form-col--wide">
-                                    <label for="karigerName">Kariger Name</label>
-                                    <input type="text" id="karigerName" placeholder="Enter kariger name">
+                                <div class="form-row form-row--align-end">
+                                    <div class="form-col form-col--wide">
+                                        <label for="karigerName">Kariger Name</label>
+                                        <input type="text" id="karigerName" placeholder="Enter kariger name">
+                                    </div>
+                                    <div class="form-col">
+                                        <label for="batchStage">Stage</label>
+                                        <select id="batchStage">
+                                            <option value="Fresh / Kora">Fresh / Kora</option>
+                                            <option value="Cutting">Cutting</option>
+                                            <option value="Embroidery">Embroidery</option>
+                                            <option value="Finished">Finished</option>
+                                            <option value="Lott / Damage">Lott / Damage</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-col form-col--small">
+                                        <label for="batchQty">Qty (Pcs)</label>
+                                        <input type="number" id="batchQty" placeholder="0" min="1">
+                                    </div>
+                                    <div class="form-col form-col--auto">
+                                        <button type="button" class="btn-outline" id="addBatchBtn">+ Add to Batch</button>
+                                    </div>
                                 </div>
-                                <div class="form-col">
-                                    <label for="batchStage">Stage</label>
-                                    <select id="batchStage">
-                                        <option value="Fresh / Kora">Fresh / Kora</option>
-                                        <option value="Cutting">Cutting</option>
-                                        <option value="Embroidery">Embroidery</option>
-                                        <option value="Finished">Finished</option>
-                                        <option value="Lott / Damage">Lott / Damage</option>
-                                    </select>
-                                </div>
-                                <div class="form-col form-col--small">
-                                    <label for="batchQty">Qty (Pcs)</label>
-                                    <input type="number" id="batchQty" placeholder="0" min="1">
-                                </div>
-                                <div class="form-col form-col--auto">
-                                    <button type="button" class="btn-outline" id="addBatchBtn">+ Add to Batch</button>
-                                </div>
-                            </div>
 
-                            <div class="table-wrap">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Kariger</th>
-                                            <th>Stage</th>
-                                            <th>Qty (Pcs)</th>
-                                            <th class="col-action">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="batchBody"></tbody>
-                                </table>
-                            </div>
-
-                            <div class="batch-footer">
-                                <span class="batch-total-text">Batch Total: <strong id="batchTotalQty">0</strong> Pcs</span>
-                                <button type="button" class="btn-primary" id="saveBatchBtn">Save Complete Batch</button>
-                            </div>
-                        </div>
-
-                        <!-- Direct Purchase Card -->
-                        <div id="directTab" class="card hidden">
-                            <div class="card-title-row">
-                                <h3>Direct Purchase Inward</h3>
-                                <span class="card-subtitle">Record direct supplier or party inward stock</span>
-                            </div>
-
-                            <div class="form-row">
-                                <div class="form-col">
-                                    <label for="dirDate">Purchase Date</label>
-                                    <input type="date" id="dirDate">
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Kariger</th>
+                                                <th>Stage</th>
+                                                <th>Qty (Pcs)</th>
+                                                <th class="col-action">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="batchBody"></tbody>
+                                    </table>
                                 </div>
-                                <div class="form-col form-col--wide">
-                                    <label for="dirParty">Party / Supplier Name</label>
-                                    <input type="text" id="dirParty" placeholder="e.g. Ankita Textiles">
-                                </div>
-                                <div class="form-col form-col--wide">
-                                    <label for="dirDesign">Design Name / Code</label>
-                                    <input type="text" id="dirDesign" placeholder="e.g. Silk-Royal">
+
+                                <div class="batch-footer">
+                                    <span class="batch-total-text">Batch Total: <strong id="batchTotalQty">0</strong> Pcs</span>
+                                    <button type="button" class="btn-primary" id="saveBatchBtn">Save Complete Batch</button>
                                 </div>
                             </div>
 
-                            <div class="form-row form-row--align-end">
-                                <div class="form-col">
-                                    <label for="dirStage">Stage</label>
-                                    <select id="dirStage">
-                                        <option value="Fresh / Kora">Fresh / Kora</option>
-                                        <option value="Cutting">Cutting</option>
-                                        <option value="Embroidery">Embroidery</option>
-                                        <option value="Finished">Finished</option>
-                                        <option value="Lott / Damage">Lott / Damage</option>
-                                    </select>
+                            <!-- Direct Purchase Card -->
+                            <div id="directTab" class="card hidden">
+                                <div class="card-title-row">
+                                    <h3>Direct Purchase Inward</h3>
+                                    <span class="card-subtitle">Record direct supplier or party inward stock</span>
                                 </div>
-                                <div class="form-col form-col--small">
-                                    <label for="dirQty">Qty (Pcs)</label>
-                                    <input type="number" id="dirQty" placeholder="0" min="1">
+
+                                <div class="form-row">
+                                    <div class="form-col">
+                                        <label for="dirDate">Purchase Date</label>
+                                        <input type="date" id="dirDate">
+                                    </div>
+                                    <div class="form-col form-col--wide">
+                                        <label for="dirParty">Party / Supplier Name</label>
+                                        <input type="text" id="dirParty" placeholder="e.g. Ankita Textiles">
+                                    </div>
+                                    <div class="form-col form-col--wide">
+                                        <label for="dirDesign">Design Name / Code</label>
+                                        <input type="text" id="dirDesign" placeholder="e.g. Silk-Royal">
+                                    </div>
                                 </div>
-                                <div class="form-col form-col--auto">
-                                    <button type="button" class="btn-primary" id="saveDirectBtn">Save Direct Entry</button>
+
+                                <div class="form-row form-row--align-end">
+                                    <div class="form-col">
+                                        <label for="dirStage">Stage</label>
+                                        <select id="dirStage">
+                                            <option value="Fresh / Kora">Fresh / Kora</option>
+                                            <option value="Cutting">Cutting</option>
+                                            <option value="Embroidery">Embroidery</option>
+                                            <option value="Finished">Finished</option>
+                                            <option value="Lott / Damage">Lott / Damage</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-col form-col--small">
+                                        <label for="dirQty">Qty (Pcs)</label>
+                                        <input type="number" id="dirQty" placeholder="0" min="1">
+                                    </div>
+                                    <div class="form-col form-col--auto">
+                                        <button type="button" class="btn-primary" id="saveDirectBtn">Save Direct Entry</button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Recent Stock Register -->
-                        <div class="card">
-                            <div class="register-toolbar">
-                                <div>
-                                    <h3>Recent Stock In Register</h3>
-                                    <span class="card-subtitle" id="regCount">0 entries</span>
+                            <!-- Recent Stock Register -->
+                            <div class="card">
+                                <div class="register-toolbar">
+                                    <div>
+                                        <h3>Recent Stock In Register</h3>
+                                        <span class="card-subtitle" id="regCount">0 entries</span>
+                                    </div>
+                                    <div class="register-filters">
+                                        <select id="stageFilter" aria-label="Filter by stage">
+                                            <option value="">All Stages</option>
+                                            <option value="Fresh / Kora">Fresh / Kora</option>
+                                            <option value="Cutting">Cutting</option>
+                                            <option value="Embroidery">Embroidery</option>
+                                            <option value="Finished">Finished</option>
+                                            <option value="Lott / Damage">Lott / Damage</option>
+                                        </select>
+                                        <input type="text" id="search" placeholder="Search design or name...">
+                                    </div>
                                 </div>
-                                <div class="register-filters">
-                                    <select id="stageFilter" aria-label="Filter by stage">
-                                        <option value="">All Stages</option>
-                                        <option value="Fresh / Kora">Fresh / Kora</option>
-                                        <option value="Cutting">Cutting</option>
-                                        <option value="Embroidery">Embroidery</option>
-                                        <option value="Finished">Finished</option>
-                                        <option value="Lott / Damage">Lott / Damage</option>
-                                    </select>
-                                    <input type="text" id="search" placeholder="Search design or name...">
-                                </div>
-                            </div>
 
-                            <div class="table-wrap">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Date</th>
-                                            <th>Source</th>
-                                            <th>Kariger / Party</th>
-                                            <th>Design</th>
-                                            <th>Stage</th>
-                                            <th>Qty</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="regBody"></tbody>
-                                </table>
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Source</th>
+                                                <th>Kariger / Party</th>
+                                                <th>Design</th>
+                                                <th>Stage</th>
+                                                <th>Qty</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="regBody"></tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -434,7 +437,7 @@
                     <li><kbd>A</kbd> Party Register</li>
                     <li><kbd>B</kbd> Bills &amp; Hisab</li>
                     <li><kbd>↑</kbd> <kbd>↓</kbd> Move &nbsp;·&nbsp; <kbd>Enter</kbd> Open</li>
-                    <li><kbd>0</kbd> This help screen &nbsp;·&nbsp; <kbd>Esc</kbd> Close / Reset</li>
+                    <li><kbd>0</kbd> This help screen &nbsp;·&nbsp; <kbd>Esc</kbd> / <kbd>Backspace</kbd> Go Back</li>
                 </ul>
                 <button type="button" class="btn-primary btn-full" id="closeHelpBtn">Close</button>
             </div>
