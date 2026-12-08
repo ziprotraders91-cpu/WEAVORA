@@ -13,7 +13,7 @@ export const OwnerJobworkModule = {
     _keydownHandler: null,
 
     render() {
-        return `<div class="workspace-container" id="ownerJwRoot"></div>`;
+        return `<div class="workspace-container workspace-container--fixed" id="ownerJwRoot"></div>`;
     },
 
     mount(context = {}) {
@@ -95,75 +95,77 @@ export const OwnerJobworkModule = {
                 </div>
             </div>
 
-            <div class="jwt-stat-strip">
-                <div class="card jwt-mini-stat jwt-mini-stat--accent">
-                    <span class="card-subtitle">Total Pending in JobWork</span>
-                    <strong>${snap.totals.pending} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Godam Unfinished</span>
-                    <strong>${snap.totals.raw} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Finished Stock</span>
-                    <strong>${snap.totals.finished} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">Total Business Stock</span>
-                    <strong>${snap.totals.total} Pcs</strong>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="register-toolbar">
-                    <div>
-                        <h3>Jobworker-wise Pending Summary</h3>
-                        <span class="card-subtitle">${activeWorkers.length} worker(s) holding stock</span>
+            <div class="workspace-scroll-body">
+                <div class="jwt-stat-strip">
+                    <div class="card jwt-mini-stat jwt-mini-stat--accent">
+                        <span class="card-subtitle">Total Pending in JobWork</span>
+                        <strong>${snap.totals.pending} Pcs</strong>
                     </div>
-                    <div class="register-filters">
-                        <select id="ownerJwGroupFilter" aria-label="Filter by group">
-                            <option value="">All Groups</option>
-                            ${groupOpts}
-                        </select>
-                        <input type="text" id="ownerJwSearch" value="${Utils.escapeHtml(this.searchTerm)}" placeholder="Search worker, kariger, design...">
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Godam Unfinished</span>
+                        <strong>${snap.totals.raw} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Finished Stock</span>
+                        <strong>${snap.totals.finished} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">Total Business Stock</span>
+                        <strong>${snap.totals.total} Pcs</strong>
                     </div>
                 </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Jobworker</th>
-                                <th>Group</th>
-                                <th>Mobile</th>
-                                <th>Total Out</th>
-                                <th>Total In</th>
-                                <th>Pending Now</th>
-                            </tr>
-                        </thead>
-                        <tbody>${workerRows}</tbody>
-                    </table>
-                </div>
-            </div>
 
-            <div class="card">
-                <div class="card-title-row">
-                    <h3>Batch-wise Pending Details</h3>
-                    <span class="card-subtitle">${pendingItems.length} active batch(es)</span>
+                <div class="card">
+                    <div class="register-toolbar">
+                        <div>
+                            <h3>Jobworker-wise Pending Summary</h3>
+                            <span class="card-subtitle">${activeWorkers.length} worker(s) holding stock</span>
+                        </div>
+                        <div class="register-filters">
+                            <select id="ownerJwGroupFilter" aria-label="Filter by group">
+                                <option value="">All Groups</option>
+                                ${groupOpts}
+                            </select>
+                            <input type="text" id="ownerJwSearch" value="${Utils.escapeHtml(this.searchTerm)}" placeholder="Search worker, kariger, design...">
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jobworker</th>
+                                    <th>Group</th>
+                                    <th>Mobile</th>
+                                    <th>Total Out</th>
+                                    <th>Total In</th>
+                                    <th>Pending Now</th>
+                                </tr>
+                            </thead>
+                            <tbody>${workerRows}</tbody>
+                        </table>
+                    </div>
                 </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Jobworker</th>
-                                <th>Process</th>
-                                <th>Kariger / Loom</th>
-                                <th>Design</th>
-                                <th>Stage When Sent</th>
-                                <th>Pending Pcs</th>
-                            </tr>
-                        </thead>
-                        <tbody>${detailRows}</tbody>
-                    </table>
+
+                <div class="card">
+                    <div class="card-title-row">
+                        <h3>Batch-wise Pending Details</h3>
+                        <span class="card-subtitle">${pendingItems.length} active batch(es)</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jobworker</th>
+                                    <th>Process</th>
+                                    <th>Kariger / Loom</th>
+                                    <th>Design</th>
+                                    <th>Stage When Sent</th>
+                                    <th>Pending Pcs</th>
+                                </tr>
+                            </thead>
+                            <tbody>${detailRows}</tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         `;
@@ -183,15 +185,25 @@ export const OwnerJobworkModule = {
         if (sInp) {
             sInp.addEventListener('input', () => {
                 this.searchTerm = sInp.value;
+                const cur = sInp.value;
                 this.renderView();
+                const el = document.getElementById('ownerJwSearch');
+                if (el) {
+                    el.value = cur;
+                    el.focus();
+                    el.setSelectionRange(cur.length, cur.length);
+                }
             });
         }
     },
 
     _bindEvents() {
         this._keydownHandler = (e) => {
-            if (Utils.isInputElement(e.target)) return;
-            if (e.key === 'Escape') {
+            const isGoBack =
+                e.key === 'Escape' ||
+                (e.key === 'Backspace' && !Utils.isEditableInput(e.target));
+
+            if (isGoBack) {
                 e.preventDefault();
                 if (this._onExit) this._onExit();
             }
@@ -212,7 +224,7 @@ export const OwnerStockModule = {
     _keydownHandler: null,
 
     render() {
-        return `<div class="workspace-container" id="ownerStockRoot"></div>`;
+        return `<div class="workspace-container workspace-container--fixed" id="ownerStockRoot"></div>`;
     },
 
     mount(context = {}) {
@@ -273,25 +285,6 @@ export const OwnerStockModule = {
                 </div>
             </div>
 
-            <div class="jwt-stat-strip">
-                <div class="card jwt-mini-stat ${this.bucketFilter === 'finished' ? 'jwt-mini-stat--accent' : ''}">
-                    <span class="card-subtitle">Finished Stock</span>
-                    <strong>${snap.totals.finished} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat ${this.bucketFilter === 'unfinished' ? 'jwt-mini-stat--accent' : ''}">
-                    <span class="card-subtitle">Godam Unfinished</span>
-                    <strong>${snap.totals.raw} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat">
-                    <span class="card-subtitle">In JobWork (Pending)</span>
-                    <strong>${snap.totals.pending} Pcs</strong>
-                </div>
-                <div class="card jwt-mini-stat ${this.bucketFilter === 'lott' ? 'jwt-mini-stat--accent' : ''}">
-                    <span class="card-subtitle">Lott / Damage</span>
-                    <strong>${snap.totals.lott} Pcs</strong>
-                </div>
-            </div>
-
             <div class="mode-switcher" id="ownerBucketTabs">
                 <button type="button" class="mode-pill ${this.bucketFilter === 'finished' ? 'active' : ''}" data-bucket="finished">Finished (${snap.totals.finished})</button>
                 <button type="button" class="mode-pill ${this.bucketFilter === 'unfinished' ? 'active' : ''}" data-bucket="unfinished">Unfinished Godam (${snap.totals.raw})</button>
@@ -299,29 +292,50 @@ export const OwnerStockModule = {
                 <button type="button" class="mode-pill ${this.bucketFilter === 'all' ? 'active' : ''}" data-bucket="all">All Godam (${snap.totals.raw + snap.totals.finished + snap.totals.lott})</button>
             </div>
 
-            <div class="card">
-                <div class="register-toolbar">
-                    <div>
-                        <h3>Stock Details</h3>
-                        <span class="card-subtitle">${batches.length} batch(es) · Total: <strong>${totalShown} Pcs</strong></span>
+            <div class="workspace-scroll-body">
+                <div class="jwt-stat-strip">
+                    <div class="card jwt-mini-stat ${this.bucketFilter === 'finished' ? 'jwt-mini-stat--accent' : ''}">
+                        <span class="card-subtitle">Finished Stock</span>
+                        <strong>${snap.totals.finished} Pcs</strong>
                     </div>
-                    <div class="register-filters">
-                        <input type="text" id="ownerStockSearch" value="${Utils.escapeHtml(this.searchTerm)}" placeholder="Search kariger, design, stage...">
+                    <div class="card jwt-mini-stat ${this.bucketFilter === 'unfinished' ? 'jwt-mini-stat--accent' : ''}">
+                        <span class="card-subtitle">Godam Unfinished</span>
+                        <strong>${snap.totals.raw} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat">
+                        <span class="card-subtitle">In JobWork (Pending)</span>
+                        <strong>${snap.totals.pending} Pcs</strong>
+                    </div>
+                    <div class="card jwt-mini-stat ${this.bucketFilter === 'lott' ? 'jwt-mini-stat--accent' : ''}">
+                        <span class="card-subtitle">Lott / Damage</span>
+                        <strong>${snap.totals.lott} Pcs</strong>
                     </div>
                 </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Kariger / Party</th>
-                                <th>Design / Saree</th>
-                                <th>Stage Trail</th>
-                                <th>Last Updated</th>
-                                <th>Available Pcs</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rowsHtml}</tbody>
-                    </table>
+
+                <div class="card">
+                    <div class="register-toolbar">
+                        <div>
+                            <h3>Stock Details</h3>
+                            <span class="card-subtitle">${batches.length} batch(es) · Total: <strong>${totalShown} Pcs</strong></span>
+                        </div>
+                        <div class="register-filters">
+                            <input type="text" id="ownerStockSearch" value="${Utils.escapeHtml(this.searchTerm)}" placeholder="Search kariger, design, stage...">
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kariger / Party</th>
+                                    <th>Design / Saree</th>
+                                    <th>Stage Trail</th>
+                                    <th>Last Updated</th>
+                                    <th>Available Pcs</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         `;
@@ -350,15 +364,25 @@ export const OwnerStockModule = {
         if (sInp) {
             sInp.addEventListener('input', () => {
                 this.searchTerm = sInp.value;
+                const cur = sInp.value;
                 this.renderView();
+                const el = document.getElementById('ownerStockSearch');
+                if (el) {
+                    el.value = cur;
+                    el.focus();
+                    el.setSelectionRange(cur.length, cur.length);
+                }
             });
         }
     },
 
     _bindEvents() {
         this._keydownHandler = (e) => {
-            if (Utils.isInputElement(e.target)) return;
-            if (e.key === 'Escape') {
+            const isGoBack =
+                e.key === 'Escape' ||
+                (e.key === 'Backspace' && !Utils.isEditableInput(e.target));
+
+            if (isGoBack) {
                 e.preventDefault();
                 if (this._onExit) this._onExit();
             }
