@@ -7,7 +7,7 @@ import { Search } from './search.js';
 import { ModuleRegistry } from './moduleRegistry.js';
 
 /**
- * UI Module - Central View Router & Plugin Module Lifecycle Manager
+ * UI Module - Central View Router, Breadcrumbs & Plugin Module Lifecycle Manager
  */
 export const UI = {
     activeTab: 'dashboard',
@@ -26,6 +26,13 @@ export const UI = {
         const workspaceView = document.getElementById('workspaceView');
         if (workspaceView) {
             workspaceView.innerHTML = '';
+        }
+    },
+
+    setBreadcrumb(label = 'Gateway of Weavora') {
+        const el = document.getElementById('topbarBreadcrumb');
+        if (el) {
+            el.textContent = label;
         }
     },
 
@@ -54,12 +61,13 @@ export const UI = {
             if (dashboardContent) dashboardContent.classList.toggle('hidden', tabName !== 'dashboard');
             if (stockContent) stockContent.classList.toggle('hidden', tabName !== 'stock');
 
-            this._updateTopNav(tabName);
             this.hideHelpModal();
 
             if (tabName === 'dashboard') {
+                this.setBreadcrumb('Gateway of Weavora');
                 Dashboard.render();
             } else if (tabName === 'stock') {
+                this.setBreadcrumb('Stock Inward');
                 Batch.renderTable();
                 Search.renderRegisterTable();
                 Dashboard.updateSummaryBadges();
@@ -98,8 +106,10 @@ export const UI = {
         workspaceView.classList.remove('hidden');
 
         this.activeTab = moduleName;
-        this._updateTopNav('');
         this.hideHelpModal();
+
+        const modInfo = Constants.TALLY_MODULES.find(m => m.module === moduleName);
+        this.setBreadcrumb(modInfo ? modInfo.label : (fallbackLabel || 'Workspace'));
 
         const mod = ModuleRegistry.get(moduleName);
         if (mod) {
@@ -114,7 +124,6 @@ export const UI = {
             return;
         }
 
-        // Fallback placeholder for upcoming modules
         this._renderPlaceholder(workspaceView, moduleName, fallbackLabel);
     },
 
@@ -129,13 +138,13 @@ export const UI = {
             : 'Quick Action Module';
 
         container.innerHTML = `
-            <div class="workspace-container" id="modulePlaceholderScreen">
+            <div class="workspace-container workspace-container--fixed" id="modulePlaceholderScreen">
                 <div class="card module-slot-card">
                     <div class="module-slot-badge">${Utils.escapeHtml(shortcutText)}</div>
                     <h2 class="module-slot-title">${Utils.escapeHtml(title)}</h2>
                     <p class="module-slot-desc">${Utils.escapeHtml(desc)}</p>
                     <div class="module-slot-actions">
-                        <button type="button" class="btn-secondary" id="backToDashBtn">← Back to Dashboard [Esc]</button>
+                        <button type="button" class="btn-secondary" id="backToDashBtn">← Gateway [Esc]</button>
                         <button type="button" class="btn-primary" id="goToStockFromPlaceholder">Open Stock In</button>
                     </div>
                 </div>
@@ -183,22 +192,5 @@ export const UI = {
 
     showToast(message, type = 'error', duration) {
         return Toast.show(message, type, duration);
-    },
-
-    _updateTopNav(activeTab) {
-        const dashTab = document.getElementById('navTabDashboard');
-        const stockTab = document.getElementById('navTabStock');
-
-        if (dashTab) {
-            const isDash = activeTab === 'dashboard';
-            dashTab.classList.toggle('active', isDash);
-            dashTab.setAttribute('aria-selected', String(isDash));
-        }
-
-        if (stockTab) {
-            const isStock = activeTab === 'stock';
-            stockTab.classList.toggle('active', isStock);
-            stockTab.setAttribute('aria-selected', String(isStock));
-        }
     }
 };
