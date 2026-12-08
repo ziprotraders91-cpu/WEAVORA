@@ -32,11 +32,11 @@ export const AlterLedgerModule = {
                             <h2 class="workspace-heading">Alter Ledger</h2>
                             <p class="workspace-subheading">Select a ledger using ↑ ↓ and press Enter to edit or Alt+D to delete</p>
                         </div>
-                        <button type="button" class="btn-secondary" id="alterBackToDashBtn">← Dashboard [Esc]</button>
+                        <button type="button" class="btn-secondary" id="alterBackToDashBtn">← Gateway [Esc]</button>
                     </div>
 
-                    <div class="card" style="flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; margin-bottom:0;">
-                        <div class="register-toolbar" style="flex-shrink:0;">
+                    <div class="card workspace-table-card">
+                        <div class="register-toolbar">
                             <div>
                                 <h3>List of Ledgers</h3>
                                 <span class="card-subtitle" id="alterListCount">0 ledgers</span>
@@ -54,7 +54,7 @@ export const AlterLedgerModule = {
                                 <span>Select Ledger to Alter</span>
                                 <span class="tally-sub">↑ ↓ Move · Enter Open</span>
                             </div>
-                            <div class="tally-side-list" id="alterLedgerList" style="max-height:none; flex:1;"></div>
+                            <div class="tally-side-list" id="alterLedgerList"></div>
                             <div class="tally-side-footer">
                                 Type to search · ↑ ↓ Navigate · Enter Edit · Esc / Backspace Back
                             </div>
@@ -62,7 +62,7 @@ export const AlterLedgerModule = {
                     </div>
                 </div>
 
-                <!-- VIEW 2: EDIT SELECTED LEDGER -->
+                <!-- VIEW 2: EDIT SELECTED LEDGER (FIXED FORM + SCROLLING SIDE LIST) -->
                 <div id="alterEditView" class="hidden" style="flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden;">
                     <div class="stock-header-row">
                         <div>
@@ -72,15 +72,15 @@ export const AlterLedgerModule = {
                         <button type="button" class="btn-secondary" id="alterBackToListBtn">← Back to List [Esc]</button>
                     </div>
 
-                    <div class="workspace-scroll-body">
-                        <div class="tally-ledger-layout">
-                            <!-- Left: Edit Form -->
-                            <div class="card tally-form-card">
-                                <div class="card-title-row">
-                                    <h3>Edit Account Details</h3>
-                                    <span class="card-subtitle"><kbd>Enter</kbd> next · <kbd>Ctrl+A</kbd> Save · <kbd>Alt+D</kbd> Delete</span>
-                                </div>
+                    <div class="tally-ledger-layout">
+                        <!-- Left: Fixed Edit Form -->
+                        <div class="card tally-form-card">
+                            <div class="card-title-row">
+                                <h3>Edit Account Details</h3>
+                                <span class="card-subtitle"><kbd>Enter</kbd> next · <kbd>Ctrl+A</kbd> Save · <kbd>Alt+D</kbd> Delete</span>
+                            </div>
 
+                            <div class="tally-form-body">
                                 <form id="alterLedgerForm" autocomplete="off">
                                     <div class="tally-field-row">
                                         <label for="alterName" id="alterNameLabel">Ledger / Kariger Name</label>
@@ -132,19 +132,19 @@ export const AlterLedgerModule = {
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Right: Tally Group / Agent Selection Panel -->
-                            <aside class="tally-side-panel" aria-label="Group or Agent List">
-                                <div class="tally-side-header">
-                                    <span id="alterSideTitle">List of Groups</span>
-                                    <span class="tally-sub">↑ ↓ Select</span>
-                                </div>
-                                <div class="tally-side-list" id="alterSideContainer"></div>
-                                <div class="tally-side-footer" id="alterSideHint">
-                                    ↑ ↓ Select · Enter Confirm
-                                </div>
-                            </aside>
                         </div>
+
+                        <!-- Right: Independent Scrolling Tally Group / Agent Panel -->
+                        <aside class="tally-side-panel" aria-label="Group or Agent List">
+                            <div class="tally-side-header">
+                                <span id="alterSideTitle">List of Groups</span>
+                                <span class="tally-sub">↑ ↓ Select</span>
+                            </div>
+                            <div class="tally-side-list" id="alterSideContainer"></div>
+                            <div class="tally-side-footer" id="alterSideHint">
+                                ↑ ↓ Select · Enter Confirm
+                            </div>
+                        </aside>
                     </div>
                 </div>
             </div>
@@ -217,7 +217,7 @@ export const AlterLedgerModule = {
 
         if (list.length === 0) {
             container.innerHTML =
-                '<div class="side-list-empty">No ledgers found. Create ledgers from Dashboard [1] first.</div>';
+                '<div class="side-list-empty">No ledgers found. Create ledgers from Gateway [1] first.</div>';
             return;
         }
 
