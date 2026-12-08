@@ -18,7 +18,7 @@ export const CreateLedgerModule = {
 
     render() {
         return `
-            <div class="workspace-container" id="createLedgerScreen">
+            <div class="workspace-container workspace-container--fixed" id="createLedgerScreen">
                 <div class="stock-header-row">
                     <div>
                         <h2 class="workspace-heading">Ledger Creation</h2>
@@ -27,86 +27,88 @@ export const CreateLedgerModule = {
                     <button type="button" class="btn-secondary" id="ledgerBackToDashBtn">← Dashboard [Esc]</button>
                 </div>
 
-                <div class="tally-ledger-layout">
-                    <!-- Left: Tally Form Card -->
-                    <div class="card tally-form-card">
-                        <div class="card-title-row">
-                            <h3>Account Details</h3>
-                            <span class="card-subtitle">Press <kbd>Enter</kbd> next field · <kbd>Alt+C</kbd> New Group</span>
-                        </div>
-
-                        <form id="ledgerForm" autocomplete="off">
-                            <div class="tally-field-row">
-                                <label for="ledgerName" id="ledgerNameLabel">Ledger / Kariger Name</label>
-                                <input type="text" id="ledgerName" placeholder="Enter name..." autocomplete="off">
+                <div class="workspace-scroll-body">
+                    <div class="tally-ledger-layout">
+                        <!-- Left: Tally Form Card -->
+                        <div class="card tally-form-card">
+                            <div class="card-title-row">
+                                <h3>Account Details</h3>
+                                <span class="card-subtitle">Press <kbd>Enter</kbd> next field · <kbd>Alt+C</kbd> New Group</span>
                             </div>
 
-                            <div class="tally-field-row">
-                                <label for="ledgerGroupInput">Under (Group)</label>
-                                <div class="tally-group-input-wrap">
-                                    <input type="text" id="ledgerGroupInput" placeholder="Type to search or use ↑ ↓" autocomplete="off">
-                                    <span class="tally-inline-hint">[+] New Group</span>
+                            <form id="ledgerForm" autocomplete="off">
+                                <div class="tally-field-row">
+                                    <label for="ledgerName" id="ledgerNameLabel">Ledger / Kariger Name</label>
+                                    <input type="text" id="ledgerName" placeholder="Enter name..." autocomplete="off">
+                                </div>
+
+                                <div class="tally-field-row">
+                                    <label for="ledgerGroupInput">Under (Group)</label>
+                                    <div class="tally-group-input-wrap">
+                                        <input type="text" id="ledgerGroupInput" placeholder="Type to search or use ↑ ↓" autocomplete="off">
+                                        <span class="tally-inline-hint">[+] New Group</span>
+                                    </div>
+                                </div>
+
+                                <div class="tally-field-row hidden" id="ledgerGstRow">
+                                    <label for="ledgerGst">GST No.</label>
+                                    <input type="text" id="ledgerGst" placeholder="e.g. 24AAAAA0000A1Z5" maxlength="15" style="text-transform:uppercase;">
+                                </div>
+
+                                <div class="tally-field-row" id="ledgerMobileRow">
+                                    <label for="ledgerMobile">Mobile No.</label>
+                                    <input type="tel" id="ledgerMobile" placeholder="Enter 10-digit mobile number" maxlength="15">
+                                </div>
+
+                                <div class="tally-field-row hidden" id="ledgerAddressRow">
+                                    <label for="ledgerAddress">Address</label>
+                                    <input type="text" id="ledgerAddress" placeholder="Enter full address / city">
+                                </div>
+
+                                <div class="tally-field-row hidden" id="ledgerAgentRow">
+                                    <label for="ledgerAgentInput">Agent</label>
+                                    <input type="text" id="ledgerAgentInput" placeholder="Select agent using ↑ ↓ or type..." autocomplete="off">
+                                </div>
+
+                                <div class="tally-form-actions">
+                                    <button type="button" class="btn-secondary" id="ledgerResetBtn">Clear</button>
+                                    <button type="button" class="btn-primary" id="ledgerSaveBtn">Save Ledger [Ctrl+A]</button>
+                                </div>
+                            </form>
+
+                            <!-- Tally Accept? Yes / No Bar -->
+                            <div id="ledgerAcceptBox" class="tally-accept-box hidden" role="region" aria-label="Confirm save">
+                                <span class="tally-accept-question">Accept?</span>
+                                <div class="tally-accept-btns">
+                                    <button type="button" class="accept-choice-btn is-active" id="ledgerAcceptYesBtn">Yes [Y]</button>
+                                    <button type="button" class="accept-choice-btn" id="ledgerAcceptNoBtn">No [N]</button>
                                 </div>
                             </div>
-
-                            <div class="tally-field-row hidden" id="ledgerGstRow">
-                                <label for="ledgerGst">GST No.</label>
-                                <input type="text" id="ledgerGst" placeholder="e.g. 24AAAAA0000A1Z5" maxlength="15" style="text-transform:uppercase;">
-                            </div>
-
-                            <div class="tally-field-row" id="ledgerMobileRow">
-                                <label for="ledgerMobile">Mobile No.</label>
-                                <input type="tel" id="ledgerMobile" placeholder="Enter 10-digit mobile number" maxlength="15">
-                            </div>
-
-                            <div class="tally-field-row hidden" id="ledgerAddressRow">
-                                <label for="ledgerAddress">Address</label>
-                                <input type="text" id="ledgerAddress" placeholder="Enter full address / city">
-                            </div>
-
-                            <div class="tally-field-row hidden" id="ledgerAgentRow">
-                                <label for="ledgerAgentInput">Agent</label>
-                                <input type="text" id="ledgerAgentInput" placeholder="Select agent using ↑ ↓ or type..." autocomplete="off">
-                            </div>
-
-                            <div class="tally-form-actions">
-                                <button type="button" class="btn-secondary" id="ledgerResetBtn">Clear</button>
-                                <button type="button" class="btn-primary" id="ledgerSaveBtn">Save Ledger [Ctrl+A]</button>
-                            </div>
-                        </form>
-
-                        <!-- Tally Accept? Yes / No Bar -->
-                        <div id="ledgerAcceptBox" class="tally-accept-box hidden" role="region" aria-label="Confirm save">
-                            <span class="tally-accept-question">Accept?</span>
-                            <div class="tally-accept-btns">
-                                <button type="button" class="accept-choice-btn is-active" id="ledgerAcceptYesBtn">Yes [Y]</button>
-                                <button type="button" class="accept-choice-btn" id="ledgerAcceptNoBtn">No [N]</button>
-                            </div>
                         </div>
+
+                        <!-- Right: Tally Side Panel (List of Groups / List of Agents) -->
+                        <aside class="tally-side-panel" aria-label="Tally Selection List">
+                            <div class="tally-side-header">
+                                <span id="sideListTitle">List of Groups</span>
+                                <button type="button" class="side-add-btn" id="openAddGroupBtn" title="Create New Group [Alt+C or +]">
+                                    + Group
+                                </button>
+                            </div>
+                            <div class="tally-side-list" id="sideListContainer"></div>
+                            <div class="tally-side-footer" id="sideListHint">
+                                ↑ ↓ Select · Enter Confirm · [+] New Group
+                            </div>
+                        </aside>
                     </div>
 
-                    <!-- Right: Tally Side Panel (List of Groups / List of Agents) -->
-                    <aside class="tally-side-panel" aria-label="Tally Selection List">
-                        <div class="tally-side-header">
-                            <span id="sideListTitle">List of Groups</span>
-                            <button type="button" class="side-add-btn" id="openAddGroupBtn" title="Create New Group [Alt+C or +]">
-                                + Group
-                            </button>
+                    <!-- Group-wise Count Bar -->
+                    <div class="card">
+                        <div class="card-title-row">
+                            <h3>Ledgers by Group</h3>
+                            <span class="card-subtitle">Jobworkers go to Job Work [3] · Parties go to Party Register [A] · Edit in Alter Ledger [2]</span>
                         </div>
-                        <div class="tally-side-list" id="sideListContainer"></div>
-                        <div class="tally-side-footer" id="sideListHint">
-                            ↑ ↓ Select · Enter Confirm · [+] New Group
-                        </div>
-                    </aside>
-                </div>
-
-                <!-- Group-wise Count Bar (Each ledger goes to its respective group) -->
-                <div class="card">
-                    <div class="card-title-row">
-                        <h3>Ledgers by Group</h3>
-                        <span class="card-subtitle">Jobworkers go to Job Work [3] · Parties go to Party Register [A] · Edit in Alter Ledger [2]</span>
+                        <div class="badge-row" id="ledgerGroupSummaryBadges"></div>
                     </div>
-                    <div class="badge-row" id="ledgerGroupSummaryBadges"></div>
                 </div>
             </div>
 
@@ -117,15 +119,17 @@ export const CreateLedgerModule = {
                         <h3 id="addGroupModalTitle">Create Ledger Group</h3>
                         <span class="tally-sub-pill">Jobwork Group</span>
                     </div>
-                    <div class="modal-body-field">
-                        <label for="newGroupName">New Group Name</label>
-                        <input type="text" id="newGroupName" placeholder="e.g. Dyeing, Zari, Handwork">
-                        <p class="modal-field-note">Uses standard Name &amp; Mobile fields (same as Cutting / Calender).</p>
-                    </div>
-                    <div class="modal-actions-row">
-                        <button type="button" class="btn-secondary" id="cancelNewGroupBtn">Cancel [Esc]</button>
-                        <button type="button" class="btn-primary" id="saveNewGroupBtn">Create Group [Enter]</button>
-                    </div>
+                    <form id="addGroupForm" autocomplete="off">
+                        <div class="modal-body-field">
+                            <label for="newGroupName">New Group Name</label>
+                            <input type="text" id="newGroupName" placeholder="e.g. Dyeing, Zari, Handwork" autocomplete="off">
+                            <p class="modal-field-note">Uses standard Name &amp; Mobile fields (same as Cutting / Calender).</p>
+                        </div>
+                        <div class="modal-actions-row">
+                            <button type="button" class="btn-secondary" id="cancelNewGroupBtn">Cancel [Esc]</button>
+                            <button type="submit" class="btn-primary" id="saveNewGroupBtn">Create Group [Enter]</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         `;
@@ -471,7 +475,15 @@ export const CreateLedgerModule = {
     openAddGroupModal() {
         const modal = document.getElementById('addGroupModal');
         const input = document.getElementById('newGroupName');
-        if (modal) modal.classList.remove('hidden');
+        console.log('[CreateGroup] Opening Add Group modal', { modalFound: Boolean(modal), inputFound: Boolean(input) });
+
+        if (!modal) {
+            console.error('[CreateGroup] #addGroupModal not found in DOM');
+            Toast.error('Group modal not found');
+            return;
+        }
+
+        modal.classList.remove('hidden');
         if (input) {
             input.value = '';
             setTimeout(() => input.focus(), 20);
@@ -488,42 +500,66 @@ export const CreateLedgerModule = {
     },
 
     createCustomGroup(groupName) {
-        const cleanName = (groupName || '').trim();
-        if (!cleanName) {
-            Toast.error('Please enter group name');
+        try {
+            const cleanName = String(groupName || '').trim();
+            console.log('[CreateGroup] Attempting to create group:', cleanName);
+
+            if (!cleanName) {
+                Toast.error('Please enter group name');
+                document.getElementById('newGroupName')?.focus();
+                return false;
+            }
+
+            DB.init();
+            const groups = DB.getAll('ledgerGroups');
+            const exists = groups.some(g => (g.name || '').trim().toLowerCase() === cleanName.toLowerCase());
+            if (exists) {
+                Toast.warning(`Group "${cleanName}" already exists`);
+                document.getElementById('newGroupName')?.select();
+                return false;
+            }
+
+            const baseSlug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'custom';
+            const slug = `${baseSlug}_${Date.now()}`;
+            const newGroup = {
+                id: slug,
+                name: cleanName,
+                category: 'Jobwork (Custom)',
+                fieldType: 'basic',
+                outstation: false,
+                isDefault: false
+            };
+
+            const added = DB.add('ledgerGroups', newGroup);
+            const savedOk = added && DB.save('ledgerGroups');
+
+            if (!savedOk) {
+                console.error('[CreateGroup] Failed to persist new group to DB/localStorage', { added, newGroup });
+                Toast.error('Failed to save new group. Check storage permissions.');
+                return false;
+            }
+
+            console.log('[CreateGroup] Saved successfully:', newGroup, 'Total groups:', DB.getAll('ledgerGroups').length);
+
+            this.selectedGroup = newGroup;
+            this.filterText = '';
+
+            const groupInput = document.getElementById('ledgerGroupInput');
+            if (groupInput) groupInput.value = newGroup.name;
+
+            this.closeAddGroupModal(false);
+            this.switchSideMode('groups');
+            this.applyGroupFields();
+            this.renderGroupSummary();
+            this.focusFirstDynamicField();
+
+            Toast.success(`Group "${newGroup.name}" created`);
+            return true;
+        } catch (err) {
+            console.error('[CreateGroup] Unexpected error:', err);
+            Toast.error(`Group error: ${err.message}`);
             return false;
         }
-
-        const groups = DB.getAll('ledgerGroups');
-        const exists = groups.some(g => g.name.toLowerCase() === cleanName.toLowerCase());
-        if (exists) {
-            Toast.warning(`Group "${cleanName}" already exists`);
-            return false;
-        }
-
-        const slug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now();
-        const newGroup = {
-            id: slug,
-            name: cleanName,
-            category: 'Jobwork (Custom)',
-            fieldType: 'basic',
-            isDefault: false
-        };
-
-        DB.add('ledgerGroups', newGroup);
-        this.selectedGroup = newGroup;
-
-        const groupInput = document.getElementById('ledgerGroupInput');
-        if (groupInput) groupInput.value = newGroup.name;
-
-        this.closeAddGroupModal(false);
-        this.switchSideMode('groups');
-        this.applyGroupFields();
-        this.renderGroupSummary();
-        this.focusFirstDynamicField();
-
-        Toast.success(`Group "${newGroup.name}" created`);
-        return true;
     },
 
     renderGroupSummary() {
@@ -552,6 +588,7 @@ export const CreateLedgerModule = {
         const addressInput = document.getElementById('ledgerAddress');
         const agentInput = document.getElementById('ledgerAgentInput');
 
+        const ledgerForm = document.getElementById('ledgerForm');
         const saveBtn = document.getElementById('ledgerSaveBtn');
         const resetBtn = document.getElementById('ledgerResetBtn');
         const acceptYesBtn = document.getElementById('ledgerAcceptYesBtn');
@@ -561,10 +598,14 @@ export const CreateLedgerModule = {
         const sideContainer = document.getElementById('sideListContainer');
         const openAddGroupBtn = document.getElementById('openAddGroupBtn');
         const addGroupModal = document.getElementById('addGroupModal');
+        const addGroupForm = document.getElementById('addGroupForm');
         const newGroupNameInput = document.getElementById('newGroupName');
-        const saveNewGroupBtn = document.getElementById('saveNewGroupBtn');
         const cancelNewGroupBtn = document.getElementById('cancelNewGroupBtn');
         const backBtn = document.getElementById('ledgerBackToDashBtn');
+
+        if (ledgerForm) {
+            ledgerForm.addEventListener('submit', (e) => e.preventDefault());
+        }
 
         if (backBtn) {
             backBtn.addEventListener('click', () => {
@@ -610,7 +651,7 @@ export const CreateLedgerModule = {
             });
 
             groupInput.addEventListener('keydown', (e) => {
-                if (e.key === '+' || (e.shiftKey && e.key === '=')) {
+                if (e.key === '+' || e.code === 'NumpadAdd' || (e.shiftKey && e.key === '=')) {
                     e.preventDefault();
                     this.openAddGroupModal();
                     return;
@@ -715,7 +756,7 @@ export const CreateLedgerModule = {
                 if (k === 'y') {
                     e.preventDefault();
                     this.commitSaveLedger();
-                } else if (k === 'n' || e.key === 'Escape') {
+                } else if (k === 'n' || e.key === 'Escape' || e.key === 'Backspace') {
                     e.preventDefault();
                     e.stopPropagation();
                     this.closeAcceptPrompt('ledgerName');
@@ -739,26 +780,34 @@ export const CreateLedgerModule = {
         }
 
         if (openAddGroupBtn) {
+            // Prevent blur race on groupInput before opening modal
+            openAddGroupBtn.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+            });
             openAddGroupBtn.addEventListener('click', () => this.openAddGroupModal());
         }
-        if (saveNewGroupBtn && newGroupNameInput) {
-            saveNewGroupBtn.addEventListener('click', () => this.createCustomGroup(newGroupNameInput.value));
+
+        if (addGroupForm && newGroupNameInput) {
+            addGroupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                this.createCustomGroup(newGroupNameInput.value);
+            });
         }
+
         if (cancelNewGroupBtn) {
             cancelNewGroupBtn.addEventListener('click', () => this.closeAddGroupModal(true));
         }
+
         if (newGroupNameInput) {
             newGroupNameInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    this.createCustomGroup(newGroupNameInput.value);
-                } else if (e.key === 'Escape') {
+                if (e.key === 'Escape') {
                     e.preventDefault();
                     e.stopPropagation();
                     this.closeAddGroupModal(true);
                 }
             });
         }
+
         if (addGroupModal) {
             addGroupModal.addEventListener('click', (e) => {
                 if (e.target === addGroupModal) {
@@ -768,10 +817,15 @@ export const CreateLedgerModule = {
         }
 
         this._keydownHandler = (e) => {
-            if (Utils.isInputElement(e.target)) return;
             const modalOpen = addGroupModal && !addGroupModal.classList.contains('hidden');
 
             if (e.altKey && (e.key || '').toLowerCase() === 'c') {
+                e.preventDefault();
+                this.openAddGroupModal();
+                return;
+            }
+
+            if (!modalOpen && (e.key === '+' || e.code === 'NumpadAdd') && !Utils.isEditableInput(e.target)) {
                 e.preventDefault();
                 this.openAddGroupModal();
                 return;
@@ -785,7 +839,11 @@ export const CreateLedgerModule = {
                 return;
             }
 
-            if (e.key === 'Escape') {
+            const isGoBackKey =
+                e.key === 'Escape' ||
+                (e.key === 'Backspace' && !Utils.isEditableInput(e.target));
+
+            if (isGoBackKey) {
                 e.preventDefault();
                 if (modalOpen) {
                     this.closeAddGroupModal(true);
