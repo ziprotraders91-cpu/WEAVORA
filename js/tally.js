@@ -5,7 +5,7 @@ import { UI } from './ui.js';
 
 /**
  * Tally Module - Keyboard-Driven Navigation System
- * Handles 1-9, A-B, 0 (Help), ArrowUp/ArrowDown, Enter, Escape, and Backspace Go-Back
+ * Handles S, 1-9, A-B, 0 (Help), ArrowUp/ArrowDown, Enter, Escape, and Backspace Go-Back
  */
 export const Tally = {
     currentIndex: -1,
@@ -60,7 +60,6 @@ export const Tally = {
         const workspaceView = document.getElementById('workspaceView');
         const isWorkspaceOpen = workspaceView && !workspaceView.classList.contains('hidden');
         if (isWorkspaceOpen && UI.currentModule) {
-            // Still allow Escape to close Help modal if Help modal is open on top
             if (e.key === 'Escape') {
                 const helpModal = document.getElementById('helpModal');
                 if (helpModal && !helpModal.classList.contains('hidden')) {
@@ -74,7 +73,7 @@ export const Tally = {
 
         const key = (e.key || '').toLowerCase();
 
-        // Escape: Close modal, blur input, or Go Back to Dashboard
+        // Escape: Close modal, blur input, or Go Back to Gateway
         if (e.key === 'Escape') {
             e.preventDefault();
             if (Utils.isInputElement(e.target)) {
@@ -86,7 +85,7 @@ export const Tally = {
             return;
         }
 
-        // Backspace: Never trigger browser back; Go Back when not typing in an editable input
+        // Backspace: Prevent browser history back; Go Back when not typing in an editable input
         if (e.key === 'Backspace') {
             if (Utils.isEditableInput(e.target)) {
                 return;
@@ -109,7 +108,7 @@ export const Tally = {
             return;
         }
 
-        // Arrow navigation inside Tally menu (only when Dashboard is visible)
+        // Arrow navigation inside Gateway menu (only when Gateway is visible)
         const dashContent = document.getElementById('dashboardContent');
         const isDashboardVisible = dashContent && !dashContent.classList.contains('hidden');
 
@@ -126,15 +125,20 @@ export const Tally = {
         if (isDashboardVisible && e.key === 'Enter' && this.currentIndex >= 0) {
             const items = this.getItems();
             const activeItem = items[this.currentIndex];
-            if (activeItem && document.activeElement === document.body) {
+            if (activeItem && !activeItem.contains(document.activeElement)) {
                 e.preventDefault();
                 this.activateItemElement(activeItem);
                 return;
             }
         }
 
-        // Direct Tally shortcut keys: 1-9, a, b
-        const isShortcutKey = (key >= '1' && key <= '9') || key === 'a' || key === 'b';
+        // Direct Gateway shortcut keys: S, 1-9, A, B
+        const isShortcutKey =
+            key === 's' ||
+            (key >= '1' && key <= '9') ||
+            key === 'a' ||
+            key === 'b';
+
         if (isShortcutKey) {
             const mod = Constants.TALLY_MODULES.find(m => m.key === key);
             if (mod) {
@@ -172,6 +176,7 @@ export const Tally = {
         this.clearHighlight(false);
         if (targetEl) {
             targetEl.classList.add('tally-highlight');
+            targetEl.focus({ preventScroll: true });
             targetEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }
     },
